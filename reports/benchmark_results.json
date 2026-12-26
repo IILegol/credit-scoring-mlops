@@ -1,0 +1,62 @@
+[
+    {
+        "batch_size": 1,
+        "pytorch_mean_ms": 0.05390137986978516,
+        "pytorch_std_ms": 0.001472430097732063,
+        "onnx_mean_ms": 0.016502939688507468,
+        "onnx_std_ms": 0.00239309205009309,
+        "pytorch_throughput": 18552.40074402173,
+        "onnx_throughput": 60595.264775547425,
+        "onnx_speedup": 3.266168384976994
+    },
+    {
+        "batch_size": 32,
+        "pytorch_mean_ms": 0.09082829965336714,
+        "pytorch_std_ms": 0.032976035681242744,
+        "onnx_mean_ms": 0.02105866042256821,
+        "onnx_std_ms": 0.0014987570203337066,
+        "pytorch_throughput": 352313.10199710116,
+        "onnx_throughput": 1519564.8421067726,
+        "onnx_speedup": 4.3131090881748575
+    },
+    {
+        "batch_size": 128,
+        "pytorch_mean_ms": 0.18883259981521405,
+        "pytorch_std_ms": 0.0754497013945012,
+        "onnx_mean_ms": 0.03944459997001104,
+        "onnx_std_ms": 0.011451063104813523,
+        "pytorch_throughput": 677849.0585060895,
+        "onnx_throughput": 3245057.6275920128,
+        "onnx_speedup": 4.78728647162805
+    },
+    {
+        "batch_size": 256,
+        "pytorch_mean_ms": 0.15304979991924483,
+        "pytorch_std_ms": 0.20115866989168113,
+        "onnx_mean_ms": 0.052304980272310786,
+        "onnx_std_ms": 0.010386922273622064,
+        "pytorch_throughput": 1672658.18142249,
+        "onnx_throughput": 4894371.409131786,
+        "onnx_speedup": 2.9261037691331726
+    },
+    {
+        "batch_size": 512,
+        "pytorch_mean_ms": 0.211732719981228,
+        "pytorch_std_ms": 0.12445654746377503,
+        "onnx_mean_ms": 0.08735859984881245,
+        "onnx_std_ms": 0.016309266759267214,
+        "pytorch_throughput": 2418143.025061943,
+        "onnx_throughput": 5860899.795625104,
+        "onnx_speedup": 2.4237192485647
+    },
+    {
+        "batch_size": 1024,
+        "pytorch_mean_ms": 0.2254480798728764,
+        "pytorch_std_ms": 0.12299430171040272,
+        "onnx_mean_ms": 0.13182545990275685,
+        "onnx_std_ms": 0.04658343190375717,
+        "pytorch_throughput": 4542065.741156029,
+        "onnx_throughput": 7767846.975503594,
+        "onnx_speedup": 1.7102013529039215
+    }
+]
