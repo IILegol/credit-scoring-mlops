@@ -23,3 +23,5 @@ backend.hcl.example.local
 
 # macOS
 .DS_Store
+
+.venv-frontend/

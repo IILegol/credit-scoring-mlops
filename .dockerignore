@@ -1,0 +1,57 @@
+# Git
+.git/
+.gitignore
+
+# Python
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.venv312/
+venv/
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+notebooks/
+.ipynb_checkpoints/
+
+# Terraform
+infrastructure/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Исходные данные
+data/raw/
+data/processed/credit_data.npz
+
+# Неиспользуемые модели
+models/original/
+models/quantized/
+
+# Скрипты обучения и тестирования
+scripts/
+
+# Отчеты
+reports/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Логи
+*.log
+
+# Временные файлы
+*.tmp
+*.bak
+
+.venv-frontend/
