@@ -1,13 +1,13 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: scoring-monitor-843257c47cf4
+  name: scoring-monitor-0068d5dda548
   namespace: credit-scoring-staging
   labels:
     app: credit-scoring-monitor
     environment: staging
     app.kubernetes.io/part-of: credit-scoring-mlops
-    app.kubernetes.io/version: sha-843257c47cf4e6ac9bb761a6382e45d68fcccf14
+    app.kubernetes.io/version: sha-0068d5dda548890c279b554bfec6b5b218f543e4
 spec:
   backoffLimit: 2
   activeDeadlineSeconds: 180
@@ -17,13 +17,13 @@ spec:
         app: credit-scoring-monitor
         environment: staging
         app.kubernetes.io/part-of: credit-scoring-mlops
-        app.kubernetes.io/version: sha-843257c47cf4e6ac9bb761a6382e45d68fcccf14
+        app.kubernetes.io/version: sha-0068d5dda548890c279b554bfec6b5b218f543e4
     spec:
       restartPolicy: Never
       automountServiceAccountToken: false
       containers:
       - name: monitor
-        image: ghcr.io/iilegol/credit-scoring-backend:sha-843257c47cf4e6ac9bb761a6382e45d68fcccf14
+        image: ghcr.io/iilegol/credit-scoring-backend:sha-0068d5dda548890c279b554bfec6b5b218f543e4
         imagePullPolicy: IfNotPresent
         command:
         - python
@@ -32,7 +32,7 @@ spec:
         - name: ENVIRONMENT
           value: staging
         - name: RELEASE_SHA
-          value: 843257c47cf4e6ac9bb761a6382e45d68fcccf14
+          value: 0068d5dda548890c279b554bfec6b5b218f543e4
         - name: BACKEND_HOST
           value: backend-service
         - name: FRONTEND_HOST
@@ -58,4 +58,4 @@ spec:
       volumes:
       - name: monitor-script
         configMap:
-          name: monitor-script-843257c47cf4
+          name: monitor-script-0068d5dda548
