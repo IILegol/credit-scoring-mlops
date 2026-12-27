@@ -151,7 +151,23 @@ jobs:
 
             docker tag "scoring-$name:ci" "$IMAGE:$VERSION"
 
-            docker push "$IMAGE:$VERSION"
+            for attempt in 1 2 3; do
+
+              echo "Push attempt $attempt of 3"
+
+              if docker push "$IMAGE:$VERSION"; then
+                break
+              fi
+
+              if [ "$attempt" -eq 3 ]; then
+                echo "Failed to publish $IMAGE after 3 attempts"
+                exit 1
+              fi
+
+              echo "Retrying in 15 seconds..."
+              sleep 15
+
+            done
 
             echo "Successfully published $IMAGE:$VERSION"
 
