@@ -1,0 +1,120 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-alert-rules
+  namespace: scoring-observability
+data:
+  alerts.yaml: "apiVersion: 1\ngroups:\n- orgId: 1\n  name: credit-scoring-alerts\n\
+    \  folder: Credit Scoring\n  interval: 30s\n  rules:\n  - uid: sc-backend-staging\n\
+    \    title: Backend Staging Unavailable\n    condition: B\n    data:\n    - refId:\
+    \ A\n      queryType: ''\n      relativeTimeRange:\n        from: 600\n      \
+    \  to: 0\n      datasourceUid: scoring-prometheus\n      model:\n        datasource:\n\
+    \          type: prometheus\n          uid: scoring-prometheus\n        expr:\
+    \ 1 - (sum(up{job=\"credit-scoring-backend\",namespace=\"credit-scoring-staging\"\
+    })\n          or vector(0))\n        instant: true\n        range: false\n   \
+    \     queryType: instant\n        intervalMs: 15000\n        maxDataPoints: 43200\n\
+    \        refId: A\n    - refId: B\n      relativeTimeRange:\n        from: 0\n\
+    \        to: 0\n      datasourceUid: __expr__\n      model:\n        type: classic_conditions\n\
+    \        refId: B\n        datasource:\n          type: __expr__\n          uid:\
+    \ __expr__\n        conditions:\n        - type: query\n          evaluator:\n\
+    \            type: gt\n            params:\n            - 0\n          operator:\n\
+    \            type: and\n          query:\n            params:\n            - A\n\
+    \          reducer:\n            type: last\n            params: []\n        intervalMs:\
+    \ 1000\n        maxDataPoints: 43200\n    noDataState: NoData\n    execErrState:\
+    \ Error\n    for: 1m\n    annotations:\n      summary: Staging backend is unavailable\n\
+    \      description: See observability/runbooks/incident-response.md\n    labels:\n\
+    \      severity: warning\n      project: credit-scoring\n    isPaused: false\n\
+    \  - uid: sc-backend-production\n    title: Backend Production Unavailable\n \
+    \   condition: B\n    data:\n    - refId: A\n      queryType: ''\n      relativeTimeRange:\n\
+    \        from: 600\n        to: 0\n      datasourceUid: scoring-prometheus\n \
+    \     model:\n        datasource:\n          type: prometheus\n          uid:\
+    \ scoring-prometheus\n        expr: 2 - (sum(up{job=\"credit-scoring-backend\"\
+    ,namespace=\"credit-scoring-production\"})\n          or vector(0))\n        instant:\
+    \ true\n        range: false\n        queryType: instant\n        intervalMs:\
+    \ 15000\n        maxDataPoints: 43200\n        refId: A\n    - refId: B\n    \
+    \  relativeTimeRange:\n        from: 0\n        to: 0\n      datasourceUid: __expr__\n\
+    \      model:\n        type: classic_conditions\n        refId: B\n        datasource:\n\
+    \          type: __expr__\n          uid: __expr__\n        conditions:\n    \
+    \    - type: query\n          evaluator:\n            type: gt\n            params:\n\
+    \            - 0\n          operator:\n            type: and\n          query:\n\
+    \            params:\n            - A\n          reducer:\n            type: last\n\
+    \            params: []\n        intervalMs: 1000\n        maxDataPoints: 43200\n\
+    \    noDataState: NoData\n    execErrState: Error\n    for: 1m\n    annotations:\n\
+    \      summary: Production has fewer than two available backend replicas\n   \
+    \   description: See observability/runbooks/incident-response.md\n    labels:\n\
+    \      severity: critical\n      project: credit-scoring\n    isPaused: false\n\
+    \  - uid: sc-high-api-latency\n    title: High API Latency\n    condition: B\n\
+    \    data:\n    - refId: A\n      queryType: ''\n      relativeTimeRange:\n  \
+    \      from: 600\n        to: 0\n      datasourceUid: scoring-prometheus\n   \
+    \   model:\n        datasource:\n          type: prometheus\n          uid: scoring-prometheus\n\
+    \        expr: max(histogram_quantile(0.95, sum by(le,namespace,endpoint) (rate(scoring_duration_seconds_bucket{endpoint=~\"\
+    /predict|/health\"}[5m]))))\n        instant: true\n        range: false\n   \
+    \     queryType: instant\n        intervalMs: 15000\n        maxDataPoints: 43200\n\
+    \        refId: A\n    - refId: B\n      relativeTimeRange:\n        from: 0\n\
+    \        to: 0\n      datasourceUid: __expr__\n      model:\n        type: classic_conditions\n\
+    \        refId: B\n        datasource:\n          type: __expr__\n          uid:\
+    \ __expr__\n        conditions:\n        - type: query\n          evaluator:\n\
+    \            type: gt\n            params:\n            - 0.5\n          operator:\n\
+    \            type: and\n          query:\n            params:\n            - A\n\
+    \          reducer:\n            type: last\n            params: []\n        intervalMs:\
+    \ 1000\n        maxDataPoints: 43200\n    noDataState: NoData\n    execErrState:\
+    \ Error\n    for: 2m\n    annotations:\n      summary: API P95 response time exceeds\
+    \ 500 milliseconds\n      description: See observability/runbooks/incident-response.md\n\
+    \    labels:\n      severity: warning\n      project: credit-scoring\n    isPaused:\
+    \ false\n  - uid: sc-high-memory\n    title: High Memory Usage\n    condition:\
+    \ B\n    data:\n    - refId: A\n      queryType: ''\n      relativeTimeRange:\n\
+    \        from: 600\n        to: 0\n      datasourceUid: scoring-prometheus\n \
+    \     model:\n        datasource:\n          type: prometheus\n          uid:\
+    \ scoring-prometheus\n        expr: max(node_memory_working_set_bytes) / 4294967296\
+    \ * 100\n        instant: true\n        range: false\n        queryType: instant\n\
+    \        intervalMs: 15000\n        maxDataPoints: 43200\n        refId: A\n \
+    \   - refId: B\n      relativeTimeRange:\n        from: 0\n        to: 0\n   \
+    \   datasourceUid: __expr__\n      model:\n        type: classic_conditions\n\
+    \        refId: B\n        datasource:\n          type: __expr__\n          uid:\
+    \ __expr__\n        conditions:\n        - type: query\n          evaluator:\n\
+    \            type: gt\n            params:\n            - 85\n          operator:\n\
+    \            type: and\n          query:\n            params:\n            - A\n\
+    \          reducer:\n            type: last\n            params: []\n        intervalMs:\
+    \ 1000\n        maxDataPoints: 43200\n    noDataState: NoData\n    execErrState:\
+    \ Error\n    for: 2m\n    annotations:\n      summary: Colima memory usage exceeds\
+    \ 85 percent of 4 GiB\n      description: See observability/runbooks/incident-response.md\n\
+    \    labels:\n      severity: warning\n      project: credit-scoring\n    isPaused:\
+    \ false\n  - uid: sc-log-errors-staging\n    title: Staging Application Errors\n\
+    \    condition: B\n    data:\n    - refId: A\n      queryType: instant\n     \
+    \ relativeTimeRange:\n        from: 600\n        to: 0\n      datasourceUid: scoring-loki\n\
+    \      model:\n        datasource:\n          type: loki\n          uid: scoring-loki\n\
+    \        expr: sum(count_over_time({namespace=\"credit-scoring-staging\"} |~ \"\
+    (?i)error|exception|traceback|HTTP/1[.]1.\n          5[0-9]{2}\" [5m])) or vector(0)\n\
+    \        instant: true\n        range: false\n        queryType: instant\n   \
+    \     intervalMs: 15000\n        maxDataPoints: 43200\n        refId: A\n    -\
+    \ refId: B\n      relativeTimeRange:\n        from: 0\n        to: 0\n      datasourceUid:\
+    \ __expr__\n      model:\n        type: classic_conditions\n        refId: B\n\
+    \        datasource:\n          type: __expr__\n          uid: __expr__\n    \
+    \    conditions:\n        - type: query\n          evaluator:\n            type:\
+    \ gt\n            params:\n            - 0\n          operator:\n            type:\
+    \ and\n          query:\n            params:\n            - A\n          reducer:\n\
+    \            type: last\n            params: []\n        intervalMs: 1000\n  \
+    \      maxDataPoints: 43200\n    noDataState: NoData\n    execErrState: Error\n\
+    \    for: 1m\n    annotations:\n      summary: Application errors detected in\
+    \ staging logs\n      description: See observability/runbooks/incident-response.md\n\
+    \    labels:\n      severity: warning\n      project: credit-scoring\n    isPaused:\
+    \ false\n  - uid: sc-log-errors-production\n    title: Production Application\
+    \ Errors\n    condition: B\n    data:\n    - refId: A\n      queryType: instant\n\
+    \      relativeTimeRange:\n        from: 600\n        to: 0\n      datasourceUid:\
+    \ scoring-loki\n      model:\n        datasource:\n          type: loki\n    \
+    \      uid: scoring-loki\n        expr: sum(count_over_time({namespace=\"credit-scoring-production\"\
+    } |~ \"(?i)error|exception|traceback|HTTP/1[.]1.\n          5[0-9]{2}\" [5m]))\
+    \ or vector(0)\n        instant: true\n        range: false\n        queryType:\
+    \ instant\n        intervalMs: 15000\n        maxDataPoints: 43200\n        refId:\
+    \ A\n    - refId: B\n      relativeTimeRange:\n        from: 0\n        to: 0\n\
+    \      datasourceUid: __expr__\n      model:\n        type: classic_conditions\n\
+    \        refId: B\n        datasource:\n          type: __expr__\n          uid:\
+    \ __expr__\n        conditions:\n        - type: query\n          evaluator:\n\
+    \            type: gt\n            params:\n            - 0\n          operator:\n\
+    \            type: and\n          query:\n            params:\n            - A\n\
+    \          reducer:\n            type: last\n            params: []\n        intervalMs:\
+    \ 1000\n        maxDataPoints: 43200\n    noDataState: NoData\n    execErrState:\
+    \ Error\n    for: 1m\n    annotations:\n      summary: Application errors detected\
+    \ in production logs\n      description: See observability/runbooks/incident-response.md\n\
+    \    labels:\n      severity: critical\n      project: credit-scoring\n    isPaused:\
+    \ false\n"

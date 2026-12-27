@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-provider
+  namespace: scoring-observability
+data:
+  dashboards.yaml: |
+    apiVersion: 1
+
+    providers:
+      - name: Credit Scoring
+        orgId: 1
+        folder: Credit Scoring
+        type: file
+        disableDeletion: false
+        editable: false
+        updateIntervalSeconds: 30
+        allowUiUpdates: false
+        options:
+          path: /etc/scoring-dashboards

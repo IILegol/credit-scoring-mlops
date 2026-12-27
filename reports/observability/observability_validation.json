@@ -1,0 +1,128 @@
+{
+    "timestamp": "2026-12-27T12:18:02.689247+00:00",
+    "datasources": [
+        {
+            "name": "Loki",
+            "type": "loki",
+            "status": "OK"
+        },
+        {
+            "name": "Prometheus",
+            "type": "prometheus",
+            "status": "OK"
+        }
+    ],
+    "dashboards": [
+        {
+            "title": "01. Credit Scoring API",
+            "uid": "scoring-api",
+            "panels": 6
+        },
+        {
+            "title": "02. Kubernetes Infrastructure",
+            "uid": "scoring-infrastructure",
+            "panels": 6
+        },
+        {
+            "title": "03. Application Logs",
+            "uid": "scoring-logs",
+            "panels": 3
+        }
+    ],
+    "alert_rules": [
+        {
+            "uid": "sc-backend-staging",
+            "title": "Backend Staging Unavailable",
+            "source": "scoring-prometheus",
+            "severity": "warning",
+            "paused": false
+        },
+        {
+            "uid": "sc-backend-production",
+            "title": "Backend Production Unavailable",
+            "source": "scoring-prometheus",
+            "severity": "critical",
+            "paused": false
+        },
+        {
+            "uid": "sc-high-api-latency",
+            "title": "High API Latency",
+            "source": "scoring-prometheus",
+            "severity": "warning",
+            "paused": false
+        },
+        {
+            "uid": "sc-high-memory",
+            "title": "High Memory Usage",
+            "source": "scoring-prometheus",
+            "severity": "warning",
+            "paused": false
+        },
+        {
+            "uid": "sc-log-errors-staging",
+            "title": "Staging Application Errors",
+            "source": "scoring-loki",
+            "severity": "warning",
+            "paused": false
+        },
+        {
+            "uid": "sc-log-errors-production",
+            "title": "Production Application Errors",
+            "source": "scoring-loki",
+            "severity": "critical",
+            "paused": false
+        }
+    ],
+    "evaluation": [
+        {
+            "name": "Backend Staging Unavailable",
+            "state": "inactive",
+            "health": "ok",
+            "error": ""
+        },
+        {
+            "name": "Backend Production Unavailable",
+            "state": "inactive",
+            "health": "ok",
+            "error": ""
+        },
+        {
+            "name": "High API Latency",
+            "state": "inactive",
+            "health": "ok",
+            "error": ""
+        },
+        {
+            "name": "High Memory Usage",
+            "state": "inactive",
+            "health": "ok",
+            "error": ""
+        },
+        {
+            "name": "Staging Application Errors",
+            "state": "inactive",
+            "health": "ok",
+            "error": ""
+        },
+        {
+            "name": "Production Application Errors",
+            "state": "inactive",
+            "health": "ok",
+            "error": ""
+        }
+    ],
+    "grafana_version": "12.4.18",
+    "database": "ok",
+    "total_panels": 15,
+    "checks": {
+        "grafana_database": true,
+        "datasources": true,
+        "dashboards": true,
+        "panels": true,
+        "alert_rules": true,
+        "alert_evaluation": true
+    },
+    "passed_checks": 6,
+    "total_checks": 6,
+    "status": "SUCCESS"
+}

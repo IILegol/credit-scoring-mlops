@@ -1,0 +1,175 @@
+{
+  "uid": "scoring-logs",
+  "title": "03. Application Logs",
+  "description": "Centralized application logs collected by Grafana Alloy",
+  "tags": [
+    "mlops",
+    "credit-scoring",
+    "kubernetes"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "editable": false,
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Log entries per minute",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "scoring-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(namespace) (count_over_time({namespace=~\"credit-scoring-.+\"}[1m]))",
+          "datasource": {
+            "type": "loki",
+            "uid": "scoring-loki"
+          },
+          "legendFormat": "{{namespace}}",
+          "queryType": "range",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "mean",
+            "max",
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Errors and exceptions in 5 minutes",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "scoring-loki"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(namespace) (count_over_time({namespace=~\"credit-scoring-.+\"} |~ \"(?i)error|exception|traceback|HTTP/1[.]1. 5[0-9]{2}\" [5m]))",
+          "datasource": {
+            "type": "loki",
+            "uid": "scoring-loki"
+          },
+          "legendFormat": "{{namespace}}",
+          "queryType": "range",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "never"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "mean",
+            "max",
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Application log stream",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "scoring-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 15
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{namespace=~\"credit-scoring-.+\"}",
+          "datasource": {
+            "type": "loki",
+            "uid": "scoring-loki"
+          },
+          "legendFormat": "",
+          "queryType": "range",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "showLabels": true,
+        "wrapLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending"
+      }
+    }
+  ]
+}

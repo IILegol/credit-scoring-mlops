@@ -1,0 +1,308 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards
+  namespace: scoring-observability
+data:
+  scoring-api.json: "{\n  \"uid\": \"scoring-api\",\n  \"title\": \"01. Credit Scoring\
+    \ API\",\n  \"description\": \"FastAPI availability, traffic, latency and predictions\"\
+    ,\n  \"tags\": [\n    \"mlops\",\n    \"credit-scoring\",\n    \"kubernetes\"\n\
+    \  ],\n  \"timezone\": \"browser\",\n  \"schemaVersion\": 39,\n  \"version\":\
+    \ 1,\n  \"refresh\": \"30s\",\n  \"editable\": false,\n  \"time\": {\n    \"from\"\
+    : \"now-30m\",\n    \"to\": \"now\"\n  },\n  \"panels\": [\n    {\n      \"id\"\
+    : 1,\n      \"title\": \"Backend availability\",\n      \"type\": \"timeseries\"\
+    ,\n      \"datasource\": {\n        \"type\": \"prometheus\",\n        \"uid\"\
+    : \"scoring-prometheus\"\n      },\n      \"gridPos\": {\n        \"x\": 0,\n\
+    \        \"y\": 0,\n        \"w\": 12,\n        \"h\": 9\n      },\n      \"targets\"\
+    : [\n        {\n          \"refId\": \"A\",\n          \"expr\": \"up{job=\\\"\
+    credit-scoring-backend\\\"}\",\n          \"datasource\": {\n            \"type\"\
+    : \"prometheus\",\n            \"uid\": \"scoring-prometheus\"\n          },\n\
+    \          \"legendFormat\": \"{{namespace}} / {{pod}}\",\n          \"queryType\"\
+    : \"range\",\n          \"range\": true,\n          \"instant\": false\n     \
+    \   }\n      ],\n      \"fieldConfig\": {\n        \"defaults\": {\n         \
+    \ \"unit\": \"short\",\n          \"color\": {\n            \"mode\": \"palette-classic\"\
+    \n          },\n          \"custom\": {\n            \"drawStyle\": \"line\",\n\
+    \            \"lineWidth\": 2,\n            \"fillOpacity\": 12,\n           \
+    \ \"showPoints\": \"never\"\n          }\n        },\n        \"overrides\": []\n\
+    \      },\n      \"options\": {\n        \"tooltip\": {\n          \"mode\": \"\
+    multi\",\n          \"sort\": \"desc\"\n        },\n        \"legend\": {\n  \
+    \        \"displayMode\": \"table\",\n          \"placement\": \"bottom\",\n \
+    \         \"calcs\": [\n            \"mean\",\n            \"max\",\n        \
+    \    \"lastNotNull\"\n          ]\n        }\n      }\n    },\n    {\n      \"\
+    id\": 2,\n      \"title\": \"HTTP requests per second\",\n      \"type\": \"timeseries\"\
+    ,\n      \"datasource\": {\n        \"type\": \"prometheus\",\n        \"uid\"\
+    : \"scoring-prometheus\"\n      },\n      \"gridPos\": {\n        \"x\": 12,\n\
+    \        \"y\": 0,\n        \"w\": 12,\n        \"h\": 9\n      },\n      \"targets\"\
+    : [\n        {\n          \"refId\": \"A\",\n          \"expr\": \"sum by(namespace)\
+    \ (rate(scoring_requests_total[2m]))\",\n          \"datasource\": {\n       \
+    \     \"type\": \"prometheus\",\n            \"uid\": \"scoring-prometheus\"\n\
+    \          },\n          \"legendFormat\": \"{{namespace}}\",\n          \"queryType\"\
+    : \"range\",\n          \"range\": true,\n          \"instant\": false\n     \
+    \   }\n      ],\n      \"fieldConfig\": {\n        \"defaults\": {\n         \
+    \ \"unit\": \"reqps\",\n          \"color\": {\n            \"mode\": \"palette-classic\"\
+    \n          },\n          \"custom\": {\n            \"drawStyle\": \"line\",\n\
+    \            \"lineWidth\": 2,\n            \"fillOpacity\": 12,\n           \
+    \ \"showPoints\": \"never\"\n          }\n        },\n        \"overrides\": []\n\
+    \      },\n      \"options\": {\n        \"tooltip\": {\n          \"mode\": \"\
+    multi\",\n          \"sort\": \"desc\"\n        },\n        \"legend\": {\n  \
+    \        \"displayMode\": \"table\",\n          \"placement\": \"bottom\",\n \
+    \         \"calcs\": [\n            \"mean\",\n            \"max\",\n        \
+    \    \"lastNotNull\"\n          ]\n        }\n      }\n    },\n    {\n      \"\
+    id\": 3,\n      \"title\": \"Predictions in 5 minutes\",\n      \"type\": \"timeseries\"\
+    ,\n      \"datasource\": {\n        \"type\": \"prometheus\",\n        \"uid\"\
+    : \"scoring-prometheus\"\n      },\n      \"gridPos\": {\n        \"x\": 0,\n\
+    \        \"y\": 9,\n        \"w\": 12,\n        \"h\": 9\n      },\n      \"targets\"\
+    : [\n        {\n          \"refId\": \"A\",\n          \"expr\": \"sum by(namespace)\
+    \ (increase(scoring_requests_total{endpoint=\\\"/predict\\\"}[5m]))\",\n     \
+    \     \"datasource\": {\n            \"type\": \"prometheus\",\n            \"\
+    uid\": \"scoring-prometheus\"\n          },\n          \"legendFormat\": \"{{namespace}}\"\
+    ,\n          \"queryType\": \"range\",\n          \"range\": true,\n         \
+    \ \"instant\": false\n        }\n      ],\n      \"fieldConfig\": {\n        \"\
+    defaults\": {\n          \"unit\": \"short\",\n          \"color\": {\n      \
+    \      \"mode\": \"palette-classic\"\n          },\n          \"custom\": {\n\
+    \            \"drawStyle\": \"line\",\n            \"lineWidth\": 2,\n       \
+    \     \"fillOpacity\": 12,\n            \"showPoints\": \"never\"\n          }\n\
+    \        },\n        \"overrides\": []\n      },\n      \"options\": {\n     \
+    \   \"tooltip\": {\n          \"mode\": \"multi\",\n          \"sort\": \"desc\"\
+    \n        },\n        \"legend\": {\n          \"displayMode\": \"table\",\n \
+    \         \"placement\": \"bottom\",\n          \"calcs\": [\n            \"mean\"\
+    ,\n            \"max\",\n            \"lastNotNull\"\n          ]\n        }\n\
+    \      }\n    },\n    {\n      \"id\": 4,\n      \"title\": \"Average response\
+    \ time\",\n      \"type\": \"timeseries\",\n      \"datasource\": {\n        \"\
+    type\": \"prometheus\",\n        \"uid\": \"scoring-prometheus\"\n      },\n \
+    \     \"gridPos\": {\n        \"x\": 12,\n        \"y\": 9,\n        \"w\": 12,\n\
+    \        \"h\": 9\n      },\n      \"targets\": [\n        {\n          \"refId\"\
+    : \"A\",\n          \"expr\": \"sum by(namespace,endpoint) (rate(scoring_duration_seconds_sum[2m]))\
+    \ / sum by(namespace,endpoint) (rate(scoring_duration_seconds_count[2m]))\",\n\
+    \          \"datasource\": {\n            \"type\": \"prometheus\",\n        \
+    \    \"uid\": \"scoring-prometheus\"\n          },\n          \"legendFormat\"\
+    : \"{{namespace}} / {{endpoint}}\",\n          \"queryType\": \"range\",\n   \
+    \       \"range\": true,\n          \"instant\": false\n        }\n      ],\n\
+    \      \"fieldConfig\": {\n        \"defaults\": {\n          \"unit\": \"s\"\
+    ,\n          \"color\": {\n            \"mode\": \"palette-classic\"\n       \
+    \   },\n          \"custom\": {\n            \"drawStyle\": \"line\",\n      \
+    \      \"lineWidth\": 2,\n            \"fillOpacity\": 12,\n            \"showPoints\"\
+    : \"never\"\n          }\n        },\n        \"overrides\": []\n      },\n  \
+    \    \"options\": {\n        \"tooltip\": {\n          \"mode\": \"multi\",\n\
+    \          \"sort\": \"desc\"\n        },\n        \"legend\": {\n          \"\
+    displayMode\": \"table\",\n          \"placement\": \"bottom\",\n          \"\
+    calcs\": [\n            \"mean\",\n            \"max\",\n            \"lastNotNull\"\
+    \n          ]\n        }\n      }\n    },\n    {\n      \"id\": 5,\n      \"title\"\
+    : \"P95 response time\",\n      \"type\": \"timeseries\",\n      \"datasource\"\
+    : {\n        \"type\": \"prometheus\",\n        \"uid\": \"scoring-prometheus\"\
+    \n      },\n      \"gridPos\": {\n        \"x\": 0,\n        \"y\": 18,\n    \
+    \    \"w\": 12,\n        \"h\": 9\n      },\n      \"targets\": [\n        {\n\
+    \          \"refId\": \"A\",\n          \"expr\": \"histogram_quantile(0.95, sum\
+    \ by(le,namespace,endpoint) (rate(scoring_duration_seconds_bucket[5m])))\",\n\
+    \          \"datasource\": {\n            \"type\": \"prometheus\",\n        \
+    \    \"uid\": \"scoring-prometheus\"\n          },\n          \"legendFormat\"\
+    : \"{{namespace}} / {{endpoint}}\",\n          \"queryType\": \"range\",\n   \
+    \       \"range\": true,\n          \"instant\": false\n        }\n      ],\n\
+    \      \"fieldConfig\": {\n        \"defaults\": {\n          \"unit\": \"s\"\
+    ,\n          \"color\": {\n            \"mode\": \"palette-classic\"\n       \
+    \   },\n          \"custom\": {\n            \"drawStyle\": \"line\",\n      \
+    \      \"lineWidth\": 2,\n            \"fillOpacity\": 12,\n            \"showPoints\"\
+    : \"never\"\n          }\n        },\n        \"overrides\": []\n      },\n  \
+    \    \"options\": {\n        \"tooltip\": {\n          \"mode\": \"multi\",\n\
+    \          \"sort\": \"desc\"\n        },\n        \"legend\": {\n          \"\
+    displayMode\": \"table\",\n          \"placement\": \"bottom\",\n          \"\
+    calcs\": [\n            \"mean\",\n            \"max\",\n            \"lastNotNull\"\
+    \n          ]\n        }\n      }\n    },\n    {\n      \"id\": 6,\n      \"title\"\
+    : \"HTTP 5xx errors in 5 minutes\",\n      \"type\": \"timeseries\",\n      \"\
+    datasource\": {\n        \"type\": \"prometheus\",\n        \"uid\": \"scoring-prometheus\"\
+    \n      },\n      \"gridPos\": {\n        \"x\": 12,\n        \"y\": 18,\n   \
+    \     \"w\": 12,\n        \"h\": 9\n      },\n      \"targets\": [\n        {\n\
+    \          \"refId\": \"A\",\n          \"expr\": \"sum by(namespace) (increase(scoring_requests_total{code=~\\\
+    \"5..\\\"}[5m])) or on(namespace) (0 * sum by(namespace) (up{job=\\\"credit-scoring-backend\\\
+    \"}))\",\n          \"datasource\": {\n            \"type\": \"prometheus\",\n\
+    \            \"uid\": \"scoring-prometheus\"\n          },\n          \"legendFormat\"\
+    : \"{{namespace}}\",\n          \"queryType\": \"range\",\n          \"range\"\
+    : true,\n          \"instant\": false\n        }\n      ],\n      \"fieldConfig\"\
+    : {\n        \"defaults\": {\n          \"unit\": \"short\",\n          \"color\"\
+    : {\n            \"mode\": \"palette-classic\"\n          },\n          \"custom\"\
+    : {\n            \"drawStyle\": \"line\",\n            \"lineWidth\": 2,\n   \
+    \         \"fillOpacity\": 12,\n            \"showPoints\": \"never\"\n      \
+    \    }\n        },\n        \"overrides\": []\n      },\n      \"options\": {\n\
+    \        \"tooltip\": {\n          \"mode\": \"multi\",\n          \"sort\": \"\
+    desc\"\n        },\n        \"legend\": {\n          \"displayMode\": \"table\"\
+    ,\n          \"placement\": \"bottom\",\n          \"calcs\": [\n            \"\
+    mean\",\n            \"max\",\n            \"lastNotNull\"\n          ]\n    \
+    \    }\n      }\n    }\n  ]\n}\n"
+  scoring-infrastructure.json: "{\n  \"uid\": \"scoring-infrastructure\",\n  \"title\"\
+    : \"02. Kubernetes Infrastructure\",\n  \"description\": \"Colima Kubernetes infrastructure\
+    \ and resource consumption\",\n  \"tags\": [\n    \"mlops\",\n    \"credit-scoring\"\
+    ,\n    \"kubernetes\"\n  ],\n  \"timezone\": \"browser\",\n  \"schemaVersion\"\
+    : 39,\n  \"version\": 1,\n  \"refresh\": \"30s\",\n  \"editable\": false,\n  \"\
+    time\": {\n    \"from\": \"now-30m\",\n    \"to\": \"now\"\n  },\n  \"panels\"\
+    : [\n    {\n      \"id\": 1,\n      \"title\": \"Node CPU usage, cores\",\n  \
+    \    \"type\": \"timeseries\",\n      \"datasource\": {\n        \"type\": \"\
+    prometheus\",\n        \"uid\": \"scoring-prometheus\"\n      },\n      \"gridPos\"\
+    : {\n        \"x\": 0,\n        \"y\": 0,\n        \"w\": 12,\n        \"h\":\
+    \ 9\n      },\n      \"targets\": [\n        {\n          \"refId\": \"A\",\n\
+    \          \"expr\": \"rate(node_cpu_usage_seconds_total[2m])\",\n          \"\
+    datasource\": {\n            \"type\": \"prometheus\",\n            \"uid\": \"\
+    scoring-prometheus\"\n          },\n          \"legendFormat\": \"{{node}}\",\n\
+    \          \"queryType\": \"range\",\n          \"range\": true,\n          \"\
+    instant\": false\n        }\n      ],\n      \"fieldConfig\": {\n        \"defaults\"\
+    : {\n          \"unit\": \"short\",\n          \"color\": {\n            \"mode\"\
+    : \"palette-classic\"\n          },\n          \"custom\": {\n            \"drawStyle\"\
+    : \"line\",\n            \"lineWidth\": 2,\n            \"fillOpacity\": 12,\n\
+    \            \"showPoints\": \"never\"\n          }\n        },\n        \"overrides\"\
+    : []\n      },\n      \"options\": {\n        \"tooltip\": {\n          \"mode\"\
+    : \"multi\",\n          \"sort\": \"desc\"\n        },\n        \"legend\": {\n\
+    \          \"displayMode\": \"table\",\n          \"placement\": \"bottom\",\n\
+    \          \"calcs\": [\n            \"mean\",\n            \"max\",\n       \
+    \     \"lastNotNull\"\n          ]\n        }\n      }\n    },\n    {\n      \"\
+    id\": 2,\n      \"title\": \"Node memory usage\",\n      \"type\": \"timeseries\"\
+    ,\n      \"datasource\": {\n        \"type\": \"prometheus\",\n        \"uid\"\
+    : \"scoring-prometheus\"\n      },\n      \"gridPos\": {\n        \"x\": 12,\n\
+    \        \"y\": 0,\n        \"w\": 12,\n        \"h\": 9\n      },\n      \"targets\"\
+    : [\n        {\n          \"refId\": \"A\",\n          \"expr\": \"node_memory_working_set_bytes\"\
+    ,\n          \"datasource\": {\n            \"type\": \"prometheus\",\n      \
+    \      \"uid\": \"scoring-prometheus\"\n          },\n          \"legendFormat\"\
+    : \"{{node}}\",\n          \"queryType\": \"range\",\n          \"range\": true,\n\
+    \          \"instant\": false\n        }\n      ],\n      \"fieldConfig\": {\n\
+    \        \"defaults\": {\n          \"unit\": \"bytes\",\n          \"color\"\
+    : {\n            \"mode\": \"palette-classic\"\n          },\n          \"custom\"\
+    : {\n            \"drawStyle\": \"line\",\n            \"lineWidth\": 2,\n   \
+    \         \"fillOpacity\": 12,\n            \"showPoints\": \"never\"\n      \
+    \    }\n        },\n        \"overrides\": []\n      },\n      \"options\": {\n\
+    \        \"tooltip\": {\n          \"mode\": \"multi\",\n          \"sort\": \"\
+    desc\"\n        },\n        \"legend\": {\n          \"displayMode\": \"table\"\
+    ,\n          \"placement\": \"bottom\",\n          \"calcs\": [\n            \"\
+    mean\",\n            \"max\",\n            \"lastNotNull\"\n          ]\n    \
+    \    }\n      }\n    },\n    {\n      \"id\": 3,\n      \"title\": \"CPU usage\
+    \ by application pod\",\n      \"type\": \"timeseries\",\n      \"datasource\"\
+    : {\n        \"type\": \"prometheus\",\n        \"uid\": \"scoring-prometheus\"\
+    \n      },\n      \"gridPos\": {\n        \"x\": 0,\n        \"y\": 9,\n     \
+    \   \"w\": 12,\n        \"h\": 9\n      },\n      \"targets\": [\n        {\n\
+    \          \"refId\": \"A\",\n          \"expr\": \"rate(pod_cpu_usage_seconds_total{namespace=~\\\
+    \"credit-scoring-.+\\\"}[2m])\",\n          \"datasource\": {\n            \"\
+    type\": \"prometheus\",\n            \"uid\": \"scoring-prometheus\"\n       \
+    \   },\n          \"legendFormat\": \"{{pod}}\",\n          \"queryType\": \"\
+    range\",\n          \"range\": true,\n          \"instant\": false\n        }\n\
+    \      ],\n      \"fieldConfig\": {\n        \"defaults\": {\n          \"unit\"\
+    : \"short\",\n          \"color\": {\n            \"mode\": \"palette-classic\"\
+    \n          },\n          \"custom\": {\n            \"drawStyle\": \"line\",\n\
+    \            \"lineWidth\": 2,\n            \"fillOpacity\": 12,\n           \
+    \ \"showPoints\": \"never\"\n          }\n        },\n        \"overrides\": []\n\
+    \      },\n      \"options\": {\n        \"tooltip\": {\n          \"mode\": \"\
+    multi\",\n          \"sort\": \"desc\"\n        },\n        \"legend\": {\n  \
+    \        \"displayMode\": \"table\",\n          \"placement\": \"bottom\",\n \
+    \         \"calcs\": [\n            \"mean\",\n            \"max\",\n        \
+    \    \"lastNotNull\"\n          ]\n        }\n      }\n    },\n    {\n      \"\
+    id\": 4,\n      \"title\": \"Memory usage by application pod\",\n      \"type\"\
+    : \"timeseries\",\n      \"datasource\": {\n        \"type\": \"prometheus\",\n\
+    \        \"uid\": \"scoring-prometheus\"\n      },\n      \"gridPos\": {\n   \
+    \     \"x\": 12,\n        \"y\": 9,\n        \"w\": 12,\n        \"h\": 9\n  \
+    \    },\n      \"targets\": [\n        {\n          \"refId\": \"A\",\n      \
+    \    \"expr\": \"pod_memory_working_set_bytes{namespace=~\\\"credit-scoring-.+\\\
+    \"}\",\n          \"datasource\": {\n            \"type\": \"prometheus\",\n \
+    \           \"uid\": \"scoring-prometheus\"\n          },\n          \"legendFormat\"\
+    : \"{{pod}}\",\n          \"queryType\": \"range\",\n          \"range\": true,\n\
+    \          \"instant\": false\n        }\n      ],\n      \"fieldConfig\": {\n\
+    \        \"defaults\": {\n          \"unit\": \"bytes\",\n          \"color\"\
+    : {\n            \"mode\": \"palette-classic\"\n          },\n          \"custom\"\
+    : {\n            \"drawStyle\": \"line\",\n            \"lineWidth\": 2,\n   \
+    \         \"fillOpacity\": 12,\n            \"showPoints\": \"never\"\n      \
+    \    }\n        },\n        \"overrides\": []\n      },\n      \"options\": {\n\
+    \        \"tooltip\": {\n          \"mode\": \"multi\",\n          \"sort\": \"\
+    desc\"\n        },\n        \"legend\": {\n          \"displayMode\": \"table\"\
+    ,\n          \"placement\": \"bottom\",\n          \"calcs\": [\n            \"\
+    mean\",\n            \"max\",\n            \"lastNotNull\"\n          ]\n    \
+    \    }\n      }\n    },\n    {\n      \"id\": 5,\n      \"title\": \"Monitoring\
+    \ stack memory\",\n      \"type\": \"timeseries\",\n      \"datasource\": {\n\
+    \        \"type\": \"prometheus\",\n        \"uid\": \"scoring-prometheus\"\n\
+    \      },\n      \"gridPos\": {\n        \"x\": 0,\n        \"y\": 18,\n     \
+    \   \"w\": 12,\n        \"h\": 9\n      },\n      \"targets\": [\n        {\n\
+    \          \"refId\": \"A\",\n          \"expr\": \"pod_memory_working_set_bytes{namespace=\\\
+    \"scoring-observability\\\"}\",\n          \"datasource\": {\n            \"type\"\
+    : \"prometheus\",\n            \"uid\": \"scoring-prometheus\"\n          },\n\
+    \          \"legendFormat\": \"{{pod}}\",\n          \"queryType\": \"range\"\
+    ,\n          \"range\": true,\n          \"instant\": false\n        }\n     \
+    \ ],\n      \"fieldConfig\": {\n        \"defaults\": {\n          \"unit\": \"\
+    bytes\",\n          \"color\": {\n            \"mode\": \"palette-classic\"\n\
+    \          },\n          \"custom\": {\n            \"drawStyle\": \"line\",\n\
+    \            \"lineWidth\": 2,\n            \"fillOpacity\": 12,\n           \
+    \ \"showPoints\": \"never\"\n          }\n        },\n        \"overrides\": []\n\
+    \      },\n      \"options\": {\n        \"tooltip\": {\n          \"mode\": \"\
+    multi\",\n          \"sort\": \"desc\"\n        },\n        \"legend\": {\n  \
+    \        \"displayMode\": \"table\",\n          \"placement\": \"bottom\",\n \
+    \         \"calcs\": [\n            \"mean\",\n            \"max\",\n        \
+    \    \"lastNotNull\"\n          ]\n        }\n      }\n    },\n    {\n      \"\
+    id\": 6,\n      \"title\": \"Available Prometheus targets\",\n      \"type\":\
+    \ \"timeseries\",\n      \"datasource\": {\n        \"type\": \"prometheus\",\n\
+    \        \"uid\": \"scoring-prometheus\"\n      },\n      \"gridPos\": {\n   \
+    \     \"x\": 12,\n        \"y\": 18,\n        \"w\": 12,\n        \"h\": 9\n \
+    \     },\n      \"targets\": [\n        {\n          \"refId\": \"A\",\n     \
+    \     \"expr\": \"sum by(job) (up)\",\n          \"datasource\": {\n         \
+    \   \"type\": \"prometheus\",\n            \"uid\": \"scoring-prometheus\"\n \
+    \         },\n          \"legendFormat\": \"{{job}}\",\n          \"queryType\"\
+    : \"range\",\n          \"range\": true,\n          \"instant\": false\n     \
+    \   }\n      ],\n      \"fieldConfig\": {\n        \"defaults\": {\n         \
+    \ \"unit\": \"short\",\n          \"color\": {\n            \"mode\": \"palette-classic\"\
+    \n          },\n          \"custom\": {\n            \"drawStyle\": \"line\",\n\
+    \            \"lineWidth\": 2,\n            \"fillOpacity\": 12,\n           \
+    \ \"showPoints\": \"never\"\n          }\n        },\n        \"overrides\": []\n\
+    \      },\n      \"options\": {\n        \"tooltip\": {\n          \"mode\": \"\
+    multi\",\n          \"sort\": \"desc\"\n        },\n        \"legend\": {\n  \
+    \        \"displayMode\": \"table\",\n          \"placement\": \"bottom\",\n \
+    \         \"calcs\": [\n            \"mean\",\n            \"max\",\n        \
+    \    \"lastNotNull\"\n          ]\n        }\n      }\n    }\n  ]\n}\n"
+  scoring-logs.json: "{\n  \"uid\": \"scoring-logs\",\n  \"title\": \"03. Application\
+    \ Logs\",\n  \"description\": \"Centralized application logs collected by Grafana\
+    \ Alloy\",\n  \"tags\": [\n    \"mlops\",\n    \"credit-scoring\",\n    \"kubernetes\"\
+    \n  ],\n  \"timezone\": \"browser\",\n  \"schemaVersion\": 39,\n  \"version\"\
+    : 1,\n  \"refresh\": \"30s\",\n  \"editable\": false,\n  \"time\": {\n    \"from\"\
+    : \"now-30m\",\n    \"to\": \"now\"\n  },\n  \"panels\": [\n    {\n      \"id\"\
+    : 1,\n      \"title\": \"Log entries per minute\",\n      \"type\": \"timeseries\"\
+    ,\n      \"datasource\": {\n        \"type\": \"loki\",\n        \"uid\": \"scoring-loki\"\
+    \n      },\n      \"gridPos\": {\n        \"x\": 0,\n        \"y\": 0,\n     \
+    \   \"w\": 12,\n        \"h\": 9\n      },\n      \"targets\": [\n        {\n\
+    \          \"refId\": \"A\",\n          \"expr\": \"sum by(namespace) (count_over_time({namespace=~\\\
+    \"credit-scoring-.+\\\"}[1m]))\",\n          \"datasource\": {\n            \"\
+    type\": \"loki\",\n            \"uid\": \"scoring-loki\"\n          },\n     \
+    \     \"legendFormat\": \"{{namespace}}\",\n          \"queryType\": \"range\"\
+    ,\n          \"range\": true,\n          \"instant\": false\n        }\n     \
+    \ ],\n      \"fieldConfig\": {\n        \"defaults\": {\n          \"unit\": \"\
+    short\",\n          \"color\": {\n            \"mode\": \"palette-classic\"\n\
+    \          },\n          \"custom\": {\n            \"drawStyle\": \"line\",\n\
+    \            \"lineWidth\": 2,\n            \"fillOpacity\": 12,\n           \
+    \ \"showPoints\": \"never\"\n          }\n        },\n        \"overrides\": []\n\
+    \      },\n      \"options\": {\n        \"tooltip\": {\n          \"mode\": \"\
+    multi\",\n          \"sort\": \"desc\"\n        },\n        \"legend\": {\n  \
+    \        \"displayMode\": \"table\",\n          \"placement\": \"bottom\",\n \
+    \         \"calcs\": [\n            \"mean\",\n            \"max\",\n        \
+    \    \"lastNotNull\"\n          ]\n        }\n      }\n    },\n    {\n      \"\
+    id\": 2,\n      \"title\": \"Errors and exceptions in 5 minutes\",\n      \"type\"\
+    : \"timeseries\",\n      \"datasource\": {\n        \"type\": \"loki\",\n    \
+    \    \"uid\": \"scoring-loki\"\n      },\n      \"gridPos\": {\n        \"x\"\
+    : 12,\n        \"y\": 0,\n        \"w\": 12,\n        \"h\": 9\n      },\n   \
+    \   \"targets\": [\n        {\n          \"refId\": \"A\",\n          \"expr\"\
+    : \"sum by(namespace) (count_over_time({namespace=~\\\"credit-scoring-.+\\\"}\
+    \ |~ \\\"(?i)error|exception|traceback|HTTP/1[.]1. 5[0-9]{2}\\\" [5m]))\",\n \
+    \         \"datasource\": {\n            \"type\": \"loki\",\n            \"uid\"\
+    : \"scoring-loki\"\n          },\n          \"legendFormat\": \"{{namespace}}\"\
+    ,\n          \"queryType\": \"range\",\n          \"range\": true,\n         \
+    \ \"instant\": false\n        }\n      ],\n      \"fieldConfig\": {\n        \"\
+    defaults\": {\n          \"unit\": \"short\",\n          \"color\": {\n      \
+    \      \"mode\": \"palette-classic\"\n          },\n          \"custom\": {\n\
+    \            \"drawStyle\": \"line\",\n            \"lineWidth\": 2,\n       \
+    \     \"fillOpacity\": 12,\n            \"showPoints\": \"never\"\n          }\n\
+    \        },\n        \"overrides\": []\n      },\n      \"options\": {\n     \
+    \   \"tooltip\": {\n          \"mode\": \"multi\",\n          \"sort\": \"desc\"\
+    \n        },\n        \"legend\": {\n          \"displayMode\": \"table\",\n \
+    \         \"placement\": \"bottom\",\n          \"calcs\": [\n            \"mean\"\
+    ,\n            \"max\",\n            \"lastNotNull\"\n          ]\n        }\n\
+    \      }\n    },\n    {\n      \"id\": 3,\n      \"title\": \"Application log\
+    \ stream\",\n      \"type\": \"logs\",\n      \"datasource\": {\n        \"type\"\
+    : \"loki\",\n        \"uid\": \"scoring-loki\"\n      },\n      \"gridPos\": {\n\
+    \        \"x\": 0,\n        \"y\": 9,\n        \"w\": 24,\n        \"h\": 15\n\
+    \      },\n      \"targets\": [\n        {\n          \"refId\": \"A\",\n    \
+    \      \"expr\": \"{namespace=~\\\"credit-scoring-.+\\\"}\",\n          \"datasource\"\
+    : {\n            \"type\": \"loki\",\n            \"uid\": \"scoring-loki\"\n\
+    \          },\n          \"legendFormat\": \"\",\n          \"queryType\": \"\
+    range\",\n          \"range\": true,\n          \"instant\": false\n        }\n\
+    \      ],\n      \"options\": {\n        \"showTime\": true,\n        \"showLabels\"\
+    : true,\n        \"wrapLogMessage\": true,\n        \"enableLogDetails\": true,\n\
+    \        \"sortOrder\": \"Descending\"\n      }\n    }\n  ]\n}\n"

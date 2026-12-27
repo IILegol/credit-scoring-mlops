@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-webhook-receiver
+  namespace: scoring-observability
+data:
+  receiver.py: "import json\n\nfrom datetime import datetime, timezone\nfrom http.server\
+    \ import BaseHTTPRequestHandler, HTTPServer\n\n\nclass AlertReceiver(BaseHTTPRequestHandler):\n\
+    \n    def do_GET(self):\n\n        if self.path != \"/health\":\n            self.send_error(404)\n\
+    \            return\n\n        self.send_response(200)\n        self.end_headers()\n\
+    \        self.wfile.write(b\"OK\")\n\n    def do_POST(self):\n\n        if self.path\
+    \ != \"/alerts\":\n            self.send_error(404)\n            return\n\n  \
+    \      try:\n            length = int(\n                self.headers.get(\"Content-Length\"\
+    , \"0\")\n            )\n\n            if not 0 < length <= 1048576:\n       \
+    \         self.send_error(400)\n                return\n\n            payload\
+    \ = json.loads(\n                self.rfile.read(length)\n            )\n\n  \
+    \          for alert in payload.get(\"alerts\", []):\n\n                labels\
+    \ = alert.get(\"labels\", {})\n\n                event = {\n                 \
+    \   \"timestamp\": datetime.now(\n                        timezone.utc\n     \
+    \               ).isoformat(),\n                    \"status\": alert.get(\"status\"\
+    ),\n                    \"alertname\": labels.get(\"alertname\"),\n          \
+    \          \"severity\": labels.get(\"severity\"),\n                    \"project\"\
+    : labels.get(\"project\"),\n                    \"starts_at\": alert.get(\"startsAt\"\
+    ),\n                    \"ends_at\": alert.get(\"endsAt\"),\n                }\n\
+    \n                print(\n                    json.dumps(event, ensure_ascii=False),\n\
+    \                    flush=True,\n                )\n\n            self.send_response(200)\n\
+    \            self.end_headers()\n            self.wfile.write(b\"OK\")\n\n   \
+    \     except (ValueError, TypeError, AttributeError):\n            self.send_error(400)\n\
+    \n    def log_message(self, format, *args):\n        return\n\n\nif __name__ ==\
+    \ \"__main__\":\n\n    server = HTTPServer(\n        (\"127.0.0.1\", 9099),\n\
+    \        AlertReceiver,\n    )\n\n    print(\"Alert webhook receiver started\"\
+    , flush=True)\n\n    server.serve_forever()\n"

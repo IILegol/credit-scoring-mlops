@@ -1,0 +1,30 @@
+{
+    "environment": "staging",
+    "alert": "Staging Application Errors",
+    "test_type": "synthetic_log_error",
+    "started_at": "2026-12-27T12:11:51.581165+00:00",
+    "finished_at": "2026-12-27T12:18:02.399315+00:00",
+    "firing_received": true,
+    "resolved_received": true,
+    "events": [
+        {
+            "timestamp": "2026-12-27T12:13:48.392369+00:00",
+            "status": "firing",
+            "alertname": "Staging Application Errors",
+            "severity": "warning",
+            "project": "credit-scoring",
+            "starts_at": "2026-12-27T12:13:30Z",
+            "ends_at": "0001-01-01T00:00:00Z"
+        },
+        {
+            "timestamp": "2026-12-27T12:17:48.284343+00:00",
+            "status": "resolved",
+            "alertname": "Staging Application Errors",
+            "severity": "warning",
+            "project": "credit-scoring",
+            "starts_at": "2026-12-27T12:13:30Z",
+            "ends_at": "2026-12-27T12:17:30Z"
+        }
+    ],
+    "status": "SUCCESS"
+}
