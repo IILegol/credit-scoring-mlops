@@ -1,0 +1,108 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: credit-scoring-frontend
+  namespace: credit-scoring
+  labels:
+    app: credit-scoring-frontend
+    app.kubernetes.io/part-of: credit-scoring-mlops
+
+spec:
+  replicas: 1
+
+  revisionHistoryLimit: 3
+
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+
+  selector:
+    matchLabels:
+      app: credit-scoring-frontend
+
+  template:
+    metadata:
+      labels:
+        app: credit-scoring-frontend
+
+    spec:
+      containers:
+        - name: frontend
+          image: credit-scoring-frontend:1.0
+          imagePullPolicy: Never
+
+          ports:
+            - name: http
+              containerPort: 8501
+              protocol: TCP
+
+          # Подключение ConfigMap
+          env:
+            - name: API_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: credit-scoring-config
+                  key: API_URL
+
+            - name: STREAMLIT_BROWSER_GATHER_USAGE_STATS
+              valueFrom:
+                configMapKeyRef:
+                  name: credit-scoring-config
+                  key: STREAMLIT_BROWSER_GATHER_USAGE_STATS
+
+            # Подключение Kubernetes Secret
+            - name: STREAMLIT_SERVER_COOKIE_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: credit-scoring-secret
+                  key: STREAMLIT_SERVER_COOKIE_SECRET
+
+          # Управление ресурсами
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+          # Проверка запуска
+          startupProbe:
+            httpGet:
+              path: /_stcore/health
+              port: 8501
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
+
+          # Проверка готовности
+          readinessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: 8501
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          # Проверка работоспособности
+          livenessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: 8501
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          # Настройки безопасности
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
+      restartPolicy: Always

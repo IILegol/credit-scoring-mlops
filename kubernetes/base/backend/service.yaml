@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: backend-service
+  namespace: credit-scoring
+  labels:
+    app: credit-scoring-backend
+    app.kubernetes.io/part-of: credit-scoring-mlops
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: credit-scoring-backend
+
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8000
+      targetPort: 8000
+
+  sessionAffinity: None
+  

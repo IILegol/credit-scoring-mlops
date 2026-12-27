@@ -1,0 +1,77 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: credit-scoring-staging
+
+resources:
+  - ../base
+  - namespace.yaml
+
+# Метки окружения
+labels:
+  - pairs:
+      environment: staging
+    includeSelectors: false
+    includeTemplates: true
+
+# Docker-образы из GitHub Container Registry
+images:
+  - name: credit-scoring-backend
+    newName: ghcr.io/iilegol/credit-scoring-backend
+    newTag: sha-55871fc28892d1b04690f2a0673a1975ceadb09e
+
+  - name: credit-scoring-frontend
+    newName: ghcr.io/iilegol/credit-scoring-frontend
+    newTag: sha-55871fc28892d1b04690f2a0673a1975ceadb09e
+
+# Количество реплик
+replicas:
+  - name: credit-scoring-backend
+    count: 1
+
+  - name: credit-scoring-frontend
+    count: 1
+
+patches:
+
+  # Разрешаем загрузку backend из GHCR
+  - target:
+      kind: Deployment
+      name: credit-scoring-backend
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: IfNotPresent
+
+  # Разрешаем загрузку frontend из GHCR
+  - target:
+      kind: Deployment
+      name: credit-scoring-frontend
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: IfNotPresent
+
+  # Маршрутизация API
+  - target:
+      kind: Ingress
+      name: credit-scoring-ingress
+    patch: |-
+      - op: add
+        path: /spec/rules/0/host
+        value: staging.credit-scoring.local
+      - op: replace
+        path: /metadata/annotations/traefik.ingress.kubernetes.io~1router.priority
+        value: "300"
+
+  # Маршрутизация пользовательского интерфейса
+  - target:
+      kind: Ingress
+      name: credit-scoring-frontend-ingress
+    patch: |-
+      - op: add
+        path: /spec/rules/0/host
+        value: staging.credit-scoring.local
+      - op: replace
+        path: /metadata/annotations/traefik.ingress.kubernetes.io~1router.priority
+        value: "200"
