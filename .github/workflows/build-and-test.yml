@@ -212,3 +212,38 @@ jobs:
       - name: Logout from GHCR
         if: always()
         run: docker logout ghcr.io
+
+  release:
+    name: Publish GitOps release
+    needs: publish
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    concurrency:
+      group: credit-scoring-release
+      cancel-in-progress: false
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Check Kubernetes tools
+        run: |
+          kubectl version --client
+          git --version
+
+      - name: Validate release script
+        run: |
+          bash -n scripts/ci_cd/publish_release.sh
+
+      - name: Update image versions and publish GitOps release
+        run: |
+          bash scripts/ci_cd/publish_release.sh
