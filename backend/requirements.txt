@@ -6,3 +6,4 @@ numpy==1.26.4
 scikit-learn==1.10.0
 joblib==1.5.3
 pandas==2.2.3
+prometheus-client==0.22.1

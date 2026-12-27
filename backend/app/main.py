@@ -63,6 +63,10 @@ app = FastAPI(
     version="1.0.0"
 )
 
+from backend.app.telemetry import install_metrics
+
+install_metrics(app)
+
 
 class PredictionRequest(BaseModel):
     features: dict[str, float]
