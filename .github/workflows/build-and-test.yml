@@ -87,3 +87,91 @@ jobs:
           name: ci-reports
           path: ci-reports/
           retention-days: 7
+
+      - name: Save verified Docker images
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v6
+        with:
+          name: verified-docker-images
+          path: |
+            ${{ runner.temp }}/backend.tar
+            ${{ runner.temp }}/frontend.tar
+            ${{ runner.temp }}/dvc.tar
+          retention-days: 1
+          compression-level: 1
+          if-no-files-found: error
+
+  publish:
+    name: Publish Docker images to GHCR
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Download verified Docker images
+        uses: actions/download-artifact@v7
+        with:
+          name: verified-docker-images
+          path: images
+
+      - name: Load Docker images
+        run: |
+          for name in backend frontend dvc; do
+            docker load -i "images/$name.tar"
+            docker image inspect "scoring-$name:ci" > /dev/null
+          done
+
+          docker images
+
+      - name: Login to GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io \
+            -u "$GITHUB_ACTOR" \
+            --password-stdin
+
+      - name: Tag and push Docker images
+        run: |
+          set -euo pipefail
+
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          VERSION="sha-${GITHUB_SHA}"
+
+          for name in backend frontend dvc; do
+
+            IMAGE="ghcr.io/$OWNER/credit-scoring-$name"
+
+            echo "Publishing $IMAGE:$VERSION"
+
+            docker tag "scoring-$name:ci" "$IMAGE:$VERSION"
+
+            docker push "$IMAGE:$VERSION"
+
+            echo "Successfully published $IMAGE:$VERSION"
+
+          done
+
+      - name: Generate publication summary
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          VERSION="sha-${GITHUB_SHA}"
+
+          echo "## Published Docker images" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Component | Image |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+
+          for name in backend frontend dvc; do
+            IMAGE="ghcr.io/$OWNER/credit-scoring-$name:$VERSION"
+            echo "| $name | \`$IMAGE\` |" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Logout from GHCR
+        if: always()
+        run: docker logout ghcr.io
