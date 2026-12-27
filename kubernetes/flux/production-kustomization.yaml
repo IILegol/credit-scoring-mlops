@@ -1,0 +1,39 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+
+metadata:
+  name: credit-scoring-production
+  namespace: flux-system
+
+spec:
+  dependsOn:
+    - name: credit-scoring-staging
+
+  interval: 1m
+  retryInterval: 30s
+  timeout: 5m
+
+  sourceRef:
+    kind: GitRepository
+    name: credit-scoring-mlops
+
+  path: ./kubernetes/production
+
+  targetNamespace: credit-scoring-production
+
+  serviceAccountName: production-deployer
+
+  prune: false
+  wait: true
+  force: false
+
+  patches:
+    - target:
+        kind: Namespace
+        name: credit-scoring-production
+      patch: |-
+        $patch: delete
+        apiVersion: v1
+        kind: Namespace
+        metadata:
+          name: credit-scoring-production
