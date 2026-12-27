@@ -1,0 +1,47 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+
+metadata:
+  name: scoring-traefik
+  namespace: kube-system
+
+spec:
+  chart: traefik
+  repo: https://traefik.github.io/charts
+  version: "43.4.0"
+
+  targetNamespace: traefik
+  createNamespace: true
+
+  valuesContent: |-
+    fullnameOverride: scoring-traefik
+
+    deployment:
+      replicas: 1
+
+    ingressClass:
+      enabled: true
+      isDefaultClass: false
+      name: traefik
+
+    providers:
+      kubernetesIngress:
+        enabled: true
+      kubernetesCRD:
+        enabled: false
+
+    service:
+      enabled: true
+      spec:
+        type: ClusterIP
+
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 300m
+        memory: 256Mi
+
+    log:
+      level: INFO

@@ -26,3 +26,6 @@ backend.hcl.example.local
 
 .venv-frontend/
 .venv-dvc/
+
+# Kubernetes secrets
+kubernetes/secret.yaml

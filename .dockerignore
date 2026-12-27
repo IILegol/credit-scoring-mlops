@@ -56,3 +56,6 @@ reports/
 
 .venv-frontend/
 .venv-dvc/
+
+# Kubernetes manifests
+kubernetes/

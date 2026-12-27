@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: credit-scoring-config
+  namespace: credit-scoring
+  labels:
+    app.kubernetes.io/part-of: credit-scoring-mlops
+    environment: local
+
+data:
+  # Backend
+  MODEL_PATH: "/app/models/onnx/credit_scoring_model.onnx"
+  SCALER_PATH: "/app/data/processed/scaler.joblib"
+  FEATURES_PATH: "/app/data/processed/feature_names.json"
+
+  # Frontend
+  API_URL: "http://backend-service:8000"
+
+  # Python
+  PYTHONUNBUFFERED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+  # Streamlit
+  STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"

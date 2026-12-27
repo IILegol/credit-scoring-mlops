@@ -1,0 +1,19 @@
+{
+    "duration_seconds": 90.1,
+    "total_requests": 160,
+    "successful_requests": 158,
+    "failed_requests": 2,
+    "availability_percent": 98.75,
+    "mean_latency_ms": 22.75,
+    "max_latency_ms": 99.82,
+    "errors": [
+        {
+            "time_sec": 42.74,
+            "error": "timed out"
+        },
+        {
+            "time_sec": 53.57,
+            "error": "timed out"
+        }
+    ]
+}
