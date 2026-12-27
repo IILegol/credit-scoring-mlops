@@ -1,0 +1,59 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: scoring-monitor-f32bef0c1b89
+  namespace: credit-scoring-production
+  labels:
+    app: credit-scoring-monitor
+    environment: production
+    app.kubernetes.io/part-of: credit-scoring-mlops
+    app.kubernetes.io/version: sha-f32bef0c1b896c71f790f3c1c89108361320077e
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 180
+  template:
+    metadata:
+      labels:
+        app: credit-scoring-monitor
+        environment: production
+        app.kubernetes.io/part-of: credit-scoring-mlops
+        app.kubernetes.io/version: sha-f32bef0c1b896c71f790f3c1c89108361320077e
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+      - name: monitor
+        image: ghcr.io/iilegol/credit-scoring-backend:sha-f32bef0c1b896c71f790f3c1c89108361320077e
+        imagePullPolicy: IfNotPresent
+        command:
+        - python
+        - /monitor/monitor.py
+        env:
+        - name: ENVIRONMENT
+          value: production
+        - name: BACKEND_HOST
+          value: backend-service
+        - name: FRONTEND_HOST
+          value: frontend-service
+        volumeMounts:
+        - name: monitor-script
+          mountPath: /monitor
+          readOnly: true
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 10001
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+      volumes:
+      - name: monitor-script
+        configMap:
+          name: monitor-script-f32bef0c1b89

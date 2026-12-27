@@ -1,0 +1,76 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: monitor-script-f32bef0c1b89
+  namespace: credit-scoring-staging
+  labels:
+    app: credit-scoring-monitor
+    environment: staging
+    app.kubernetes.io/part-of: credit-scoring-mlops
+    app.kubernetes.io/version: sha-f32bef0c1b896c71f790f3c1c89108361320077e
+data:
+  monitor.py: "import http.client\nimport json\nimport math\nimport os\nimport sys\n\
+    import time\nfrom datetime import datetime, timezone\n\n\nENVIRONMENT = os.getenv(\"\
+    ENVIRONMENT\", \"staging\")\n\nBACKEND_HOST = os.getenv(\"BACKEND_HOST\", \"backend-service\"\
+    )\nBACKEND_PORT = int(os.getenv(\"BACKEND_PORT\", \"8000\"))\n\nFRONTEND_HOST\
+    \ = os.getenv(\"FRONTEND_HOST\", \"frontend-service\")\nFRONTEND_PORT = int(os.getenv(\"\
+    FRONTEND_PORT\", \"8501\"))\n\nTIMEOUT = 10\n\nEXPECTED_PROBABILITY = 0.029757209601345407\n\
+    \nFEATURES = {\n    \"LIMIT_BAL\": 200000,\n    \"AGE\": 35,\n    \"PAY_0\": 0,\n\
+    \    \"PAY_2\": 0,\n    \"PAY_3\": 0,\n    \"PAY_4\": 0,\n    \"PAY_5\": 0,\n\
+    \    \"PAY_6\": 0,\n    \"BILL_AMT1\": 50000,\n    \"BILL_AMT2\": 45000,\n   \
+    \ \"BILL_AMT3\": 40000,\n    \"BILL_AMT4\": 35000,\n    \"BILL_AMT5\": 30000,\n\
+    \    \"BILL_AMT6\": 25000,\n    \"PAY_AMT1\": 5000,\n    \"PAY_AMT2\": 5000,\n\
+    \    \"PAY_AMT3\": 5000,\n    \"PAY_AMT4\": 5000,\n    \"PAY_AMT5\": 5000,\n \
+    \   \"PAY_AMT6\": 5000\n}\n\n\ndef send_request(host, port, path, payload=None):\n\
+    \    connection = http.client.HTTPConnection(\n        host,\n        port,\n\
+    \        timeout=TIMEOUT\n    )\n\n    start = time.perf_counter()\n\n    try:\n\
+    \        if payload is None:\n            connection.request(\"GET\", path)\n\
+    \        else:\n            connection.request(\n                \"POST\",\n \
+    \               path,\n                body=json.dumps(payload),\n           \
+    \     headers={\"Content-Type\": \"application/json\"}\n            )\n\n    \
+    \    response = connection.getresponse()\n        content = response.read().decode(\"\
+    utf-8\")\n\n        latency = (time.perf_counter() - start) * 1000\n\n       \
+    \ if response.status != 200:\n            raise RuntimeError(\n              \
+    \  f\"HTTP {response.status} for {path}\"\n            )\n\n        return content,\
+    \ round(latency, 2)\n\n    finally:\n        connection.close()\n\n\ndef check_backend():\n\
+    \    content, latency = send_request(\n        BACKEND_HOST,\n        BACKEND_PORT,\n\
+    \        \"/health\"\n    )\n\n    result = json.loads(content)\n\n    if result.get(\"\
+    status\") != \"healthy\":\n        raise RuntimeError(\"Backend is unhealthy\"\
+    )\n\n    if result.get(\"model\") != \"loaded\":\n        raise RuntimeError(\"\
+    Model is not loaded\")\n\n    return {\n        \"status\": \"PASSED\",\n    \
+    \    \"model\": result[\"model\"],\n        \"latency_ms\": latency\n    }\n\n\
+    \ndef check_frontend():\n    content, latency = send_request(\n        FRONTEND_HOST,\n\
+    \        FRONTEND_PORT,\n        \"/_stcore/health\"\n    )\n\n    if content.strip().lower()\
+    \ != \"ok\":\n        raise RuntimeError(\"Frontend is unhealthy\")\n\n    return\
+    \ {\n        \"status\": \"PASSED\",\n        \"latency_ms\": latency\n    }\n\
+    \n\ndef check_prediction():\n    content, latency = send_request(\n        BACKEND_HOST,\n\
+    \        BACKEND_PORT,\n        \"/predict\",\n        {\"features\": FEATURES}\n\
+    \    )\n\n    result = json.loads(content)\n\n    probability = result[\"default_probability\"\
+    ]\n\n    if not 0 <= probability <= 1:\n        raise RuntimeError(\"Invalid probability\"\
+    )\n\n    if result[\"prediction\"] != 0:\n        raise RuntimeError(\"Unexpected\
+    \ prediction\")\n\n    if result[\"risk_level\"] != \"low\":\n        raise RuntimeError(\"\
+    Unexpected risk level\")\n\n    if not math.isclose(\n        probability,\n \
+    \       EXPECTED_PROBABILITY,\n        abs_tol=0.00001\n    ):\n        raise\
+    \ RuntimeError(\"Reference prediction mismatch\")\n\n    return {\n        \"\
+    status\": \"PASSED\",\n        \"default_probability\": probability,\n       \
+    \ \"prediction\": result[\"prediction\"],\n        \"risk_level\": result[\"risk_level\"\
+    ],\n        \"latency_ms\": latency\n    }\n\n\ndef main():\n    print(\"==========\
+    \ DEPLOYMENT MONITORING ==========\")\n    print(f\"Environment: {ENVIRONMENT}\"\
+    )\n\n    checks = {\n        \"backend_health\": check_backend,\n        \"frontend_health\"\
+    : check_frontend,\n        \"model_prediction\": check_prediction\n    }\n\n \
+    \   report = {\n        \"environment\": ENVIRONMENT,\n        \"timestamp\":\
+    \ datetime.now(timezone.utc).isoformat(),\n        \"checks\": {}\n    }\n\n \
+    \   failed = 0\n\n    for name, check in checks.items():\n        try:\n     \
+    \       result = check()\n            report[\"checks\"][name] = result\n\n  \
+    \          print(\n                f\"[OK] {name}: \"\n                f\"{result['latency_ms']}\
+    \ ms\"\n            )\n\n        except Exception as error:\n            failed\
+    \ += 1\n\n            report[\"checks\"][name] = {\n                \"status\"\
+    : \"FAILED\",\n                \"error\": str(error)\n            }\n\n      \
+    \      print(f\"[ERROR] {name}: {error}\")\n\n    report[\"total_checks\"] = len(checks)\n\
+    \    report[\"passed_checks\"] = len(checks) - failed\n    report[\"failed_checks\"\
+    ] = failed\n\n    report[\"status\"] = (\n        \"SUCCESS\" if failed == 0 else\
+    \ \"FAILED\"\n    )\n\n    print(\"\\n========== MONITORING REPORT ==========\"\
+    )\n\n    print(\n        json.dumps(\n            report,\n            indent=4,\n\
+    \            ensure_ascii=False\n        )\n    )\n\n    if failed:\n        sys.exit(1)\n\
+    \n    print(\"\\nDeployment monitoring successful!\")\n\n\nif __name__ == \"__main__\"\
+    :\n    main()"
