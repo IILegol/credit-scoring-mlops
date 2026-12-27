@@ -9,6 +9,8 @@ from datetime import datetime, timezone
 
 ENVIRONMENT = os.getenv("ENVIRONMENT", "staging")
 
+RELEASE_SHA = os.getenv("RELEASE_SHA", "local")
+
 BACKEND_HOST = os.getenv("BACKEND_HOST", "backend-service")
 BACKEND_PORT = int(os.getenv("BACKEND_PORT", "8000"))
 
@@ -166,6 +168,7 @@ def main():
 
     report = {
         "environment": ENVIRONMENT,
+        "release_sha": RELEASE_SHA,
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "checks": {}
     }

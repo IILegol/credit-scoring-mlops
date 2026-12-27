@@ -84,6 +84,10 @@ def generate_monitoring(environment, sha, script):
                                     "value": environment
                                 },
                                 {
+                                    "name": "RELEASE_SHA",
+                                    "value": sha
+                                },
+                                {
                                     "name": "BACKEND_HOST",
                                     "value": "backend-service"
                                 },
