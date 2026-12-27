@@ -1,0 +1,11 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: credit-scoring-releases
+  namespace: flux-system
+spec:
+  interval: 1m0s
+  ref:
+    branch: gitops
+  url: https://github.com/IILegol/credit-scoring-mlops.git

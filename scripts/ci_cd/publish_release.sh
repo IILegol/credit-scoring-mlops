@@ -81,7 +81,8 @@ git add -f \
     release.txt \
     kubernetes/base \
     kubernetes/staging \
-    kubernetes/production
+    kubernetes/production \
+    kubernetes/monitoring
 
 # Создание коммита GitOps
 TREE=$(git write-tree)

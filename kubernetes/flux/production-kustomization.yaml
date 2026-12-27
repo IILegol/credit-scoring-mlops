@@ -6,16 +6,18 @@ metadata:
   namespace: flux-system
 
 spec:
+  # Ожидание успешного мониторинга Staging
   dependsOn:
-    - name: credit-scoring-staging
+    - name: credit-scoring-staging-monitor
 
   interval: 1m
   retryInterval: 30s
   timeout: 5m
 
+  # Получение проверенных релизов из ветки GitOps
   sourceRef:
     kind: GitRepository
-    name: credit-scoring-mlops
+    name: credit-scoring-releases
 
   path: ./kubernetes/production
 

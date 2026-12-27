@@ -48,3 +48,6 @@ reports/security/dvc_*.json
 
 # Intermediate Bandit report
 reports/bandit_report.json
+
+# Generated monitoring manifests
+/kubernetes/monitoring/

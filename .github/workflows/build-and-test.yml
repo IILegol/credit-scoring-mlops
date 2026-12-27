@@ -240,6 +240,44 @@ jobs:
           kubectl version --client
           git --version
 
+      - name: Setup Python for monitoring
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install monitoring dependencies
+        run: |
+          python -m pip install PyYAML==6.0.2
+
+      - name: Generate monitoring manifests
+        run: |
+          python scripts/ci_cd/generate_monitoring.py
+
+      - name: Validate monitoring manifests
+        run: |
+          set -euo pipefail
+
+          for ENVIRONMENT in staging production; do
+
+            echo "Validating monitoring for $ENVIRONMENT"
+
+            kubectl kustomize \
+              "kubernetes/monitoring/$ENVIRONMENT" \
+              > "$RUNNER_TEMP/monitoring-$ENVIRONMENT.yaml"
+
+            grep -q "^kind: Job" \
+              "$RUNNER_TEMP/monitoring-$ENVIRONMENT.yaml"
+
+            grep -q "^kind: ConfigMap" \
+              "$RUNNER_TEMP/monitoring-$ENVIRONMENT.yaml"
+
+            grep -Fq "sha-$GITHUB_SHA" \
+              "$RUNNER_TEMP/monitoring-$ENVIRONMENT.yaml"
+
+            echo "Monitoring manifests validated successfully"
+
+          done
+
       - name: Validate release script
         run: |
           bash -n scripts/ci_cd/publish_release.sh
