@@ -66,7 +66,28 @@ jobs:
 
       - name: Bandit medium and high
         run: python -m bandit -r backend/app frontend/app scripts -ll -f json -o ci-reports/bandit.json
+      - name: Pull Trivy image with retry
+        run: |
+          set -euo pipefail
 
+          for attempt in 1 2 3; do
+
+            echo "Downloading Trivy. Attempt $attempt of 3"
+
+            if docker pull aquasec/trivy:0.77.0; then
+              echo "Trivy image downloaded successfully"
+              break
+            fi
+
+            if [ "$attempt" -eq 3 ]; then
+              echo "Failed to download Trivy"
+              exit 1
+            fi
+
+            echo "Retrying in 20 seconds..."
+            sleep 20
+
+          done
       - name: Scan all images with Trivy
         run: |
           failed=0
