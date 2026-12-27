@@ -1,0 +1,5 @@
+outs:
+- md5: d77411a4710e36361b87905ca1f6b503
+  size: 1512
+  hash: md5
+  path: scaler.joblib

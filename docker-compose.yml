@@ -30,6 +30,24 @@ services:
     networks:
       - scoring-network
 
+  dvc:
+    build:
+      context: ./docker/dvc
+      dockerfile: Dockerfile
+    image: credit-scoring-dvc:1.0
+    profiles:
+      - tools
+    volumes:
+      - ./data:/workspace/data:ro
+      - ./models:/workspace/models:ro
+      - ./scripts/validation:/workspace/scripts/validation:ro
+      - ${HOME}/dvc-storage/credit-scoring-mlops:/home/dvcuser/dvc-storage/credit-scoring-mlops:ro
+    command:
+      - python
+      - /workspace/scripts/validation/validate_dvc.py
+    networks:
+      - scoring-network
+
 networks:
   scoring-network:
     driver: bridge

@@ -1,0 +1,5 @@
+outs:
+- md5: e72d1ed698a20f6b2c83c27845e9d6c6
+  size: 14979
+  hash: md5
+  path: credit_scoring_model.onnx

@@ -25,3 +25,4 @@ backend.hcl.example.local
 .DS_Store
 
 .venv-frontend/
+.venv-dvc/

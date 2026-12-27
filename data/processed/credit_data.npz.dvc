@@ -1,0 +1,5 @@
+outs:
+- md5: b56e831f420600cbce1a13196e0ff856
+  size: 1159721
+  hash: md5
+  path: credit_data.npz
