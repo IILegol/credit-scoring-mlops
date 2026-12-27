@@ -1,0 +1,213 @@
+{
+    "versions": {
+        "before": "1.0",
+        "after": "1.1"
+    },
+    "images": {
+        "backend": {
+            "CRITICAL": {
+                "before": 2,
+                "after": 0,
+                "difference": 2,
+                "reduction_percent": 100.0
+            },
+            "HIGH": {
+                "before": 90,
+                "after": 53,
+                "difference": 37,
+                "reduction_percent": 41.11
+            },
+            "MEDIUM": {
+                "before": 199,
+                "after": 99,
+                "difference": 100,
+                "reduction_percent": 50.25
+            },
+            "LOW": {
+                "before": 123,
+                "after": 71,
+                "difference": 52,
+                "reduction_percent": 42.28
+            },
+            "UNKNOWN": {
+                "before": 29,
+                "after": 29,
+                "difference": 0,
+                "reduction_percent": 0.0
+            },
+            "total": {
+                "before": 443,
+                "after": 252,
+                "difference": 191,
+                "reduction_percent": 43.12
+            },
+            "unique": {
+                "before": 231,
+                "after": 138,
+                "difference": 93,
+                "reduction_percent": 40.26
+            },
+            "fixable_high_critical": {
+                "before": 3,
+                "after": 0,
+                "difference": 3,
+                "reduction_percent": 100.0
+            }
+        },
+        "frontend": {
+            "CRITICAL": {
+                "before": 7,
+                "after": 0,
+                "difference": 7,
+                "reduction_percent": 100.0
+            },
+            "HIGH": {
+                "before": 123,
+                "after": 53,
+                "difference": 70,
+                "reduction_percent": 56.91
+            },
+            "MEDIUM": {
+                "before": 214,
+                "after": 94,
+                "difference": 120,
+                "reduction_percent": 56.07
+            },
+            "LOW": {
+                "before": 121,
+                "after": 70,
+                "difference": 51,
+                "reduction_percent": 42.15
+            },
+            "UNKNOWN": {
+                "before": 29,
+                "after": 29,
+                "difference": 0,
+                "reduction_percent": 0.0
+            },
+            "total": {
+                "before": 494,
+                "after": 246,
+                "difference": 248,
+                "reduction_percent": 50.2
+            },
+            "unique": {
+                "before": 289,
+                "after": 139,
+                "difference": 150,
+                "reduction_percent": 51.9
+            },
+            "fixable_high_critical": {
+                "before": 41,
+                "after": 0,
+                "difference": 41,
+                "reduction_percent": 100.0
+            }
+        },
+        "dvc": {
+            "CRITICAL": {
+                "before": 2,
+                "after": 0,
+                "difference": 2,
+                "reduction_percent": 100.0
+            },
+            "HIGH": {
+                "before": 102,
+                "after": 81,
+                "difference": 21,
+                "reduction_percent": 20.59
+            },
+            "MEDIUM": {
+                "before": 243,
+                "after": 187,
+                "difference": 56,
+                "reduction_percent": 23.05
+            },
+            "LOW": {
+                "before": 168,
+                "after": 140,
+                "difference": 28,
+                "reduction_percent": 16.67
+            },
+            "UNKNOWN": {
+                "before": 29,
+                "after": 29,
+                "difference": 0,
+                "reduction_percent": 0.0
+            },
+            "total": {
+                "before": 544,
+                "after": 437,
+                "difference": 107,
+                "reduction_percent": 19.67
+            },
+            "unique": {
+                "before": 290,
+                "after": 244,
+                "difference": 46,
+                "reduction_percent": 15.86
+            },
+            "fixable_high_critical": {
+                "before": 0,
+                "after": 0,
+                "difference": 0,
+                "reduction_percent": 0.0
+            }
+        }
+    },
+    "overall": {
+        "CRITICAL": {
+            "before": 11,
+            "after": 0,
+            "difference": 11,
+            "reduction_percent": 100.0
+        },
+        "HIGH": {
+            "before": 315,
+            "after": 187,
+            "difference": 128,
+            "reduction_percent": 40.63
+        },
+        "MEDIUM": {
+            "before": 656,
+            "after": 380,
+            "difference": 276,
+            "reduction_percent": 42.07
+        },
+        "LOW": {
+            "before": 412,
+            "after": 281,
+            "difference": 131,
+            "reduction_percent": 31.8
+        },
+        "UNKNOWN": {
+            "before": 87,
+            "after": 87,
+            "difference": 0,
+            "reduction_percent": 0.0
+        },
+        "total": {
+            "before": 1481,
+            "after": 935,
+            "difference": 546,
+            "reduction_percent": 36.87
+        },
+        "unique": {
+            "before": 362,
+            "after": 245,
+            "difference": 117,
+            "reduction_percent": 32.32
+        },
+        "fixable_high_critical": {
+            "before": 44,
+            "after": 0,
+            "difference": 44,
+            "reduction_percent": 100.0
+        }
+    },
+    "vulnerability_changes": {
+        "no_longer_detected": 153,
+        "newly_detected": 36,
+        "remaining": 209
+    }
+}

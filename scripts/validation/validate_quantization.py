@@ -51,7 +51,7 @@ print(f"Тестовых объектов: {len(X_test)}")
 model = CreditScoringNN()
 
 model.load_state_dict(
-    torch.load(MODEL_PATH, map_location="cpu")
+    torch.load(MODEL_PATH, map_location="cpu", weights_only=True)
 )
 
 model.eval()

@@ -29,3 +29,22 @@ backend.hcl.example.local
 
 # Kubernetes secrets
 kubernetes/secret.yaml
+
+# Testing and coverage
+.coverage
+.coverage.*
+.pytest_cache/
+htmlcov/
+reports/coverage.xml
+reports/test_results.xml
+
+# CI artifacts
+ci-reports/
+
+# Raw Trivy reports
+reports/security/backend_*.json
+reports/security/frontend_*.json
+reports/security/dvc_*.json
+
+# Intermediate Bandit report
+reports/bandit_report.json

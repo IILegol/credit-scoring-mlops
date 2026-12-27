@@ -56,7 +56,7 @@ class CreditScoringNN(nn.Module):
 model = CreditScoringNN(input_size=20)
 
 model.load_state_dict(
-    torch.load(MODEL_PATH, map_location="cpu")
+    torch.load(MODEL_PATH, map_location="cpu", weights_only=True)
 )
 
 model.eval()

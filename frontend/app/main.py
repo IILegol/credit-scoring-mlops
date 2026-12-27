@@ -50,7 +50,7 @@ for i, key in enumerate(PAY_KEYS, 1):
     a.number_input(f"{month} · статус платежа", min_value=-2, max_value=8, step=1, key=key)
     b.number_input(f"Сумма по счёту № {i}", step=1000, key=f"BILL_AMT{i}")
     c.number_input(f"Размер платежа № {i}", min_value=0, step=500, key=f"PAY_AMT{i}")
-if st.button("Рассчитать вероятность дефолта", type="primary", use_container_width=True):
+if st.button("Рассчитать вероятность дефолта", type="primary", width="stretch"):
     features = {key: st.session_state[key] for key in DEMO}
     try:
         with st.spinner("Получаем прогноз…"):

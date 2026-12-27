@@ -1,0 +1,89 @@
+{
+    "backend": {
+        "severity": {
+            "LOW": 123,
+            "MEDIUM": 199,
+            "HIGH": 90,
+            "UNKNOWN": 29,
+            "CRITICAL": 2
+        },
+        "total": 443,
+        "unique": 231,
+        "high_critical_by_source": {
+            "debian": 89,
+            "python-pkg": 3
+        },
+        "fixable_high_critical": 3,
+        "without_fix_high_critical": 89,
+        "top_packages": {
+            "libgssapi-krb5-2": 17,
+            "libk5crypto3": 17,
+            "libkrb5-3": 17,
+            "libkrb5support0": 17,
+            "libsqlite3-0": 8,
+            "starlette": 3,
+            "dpkg": 1,
+            "gzip": 1,
+            "libacl1": 1,
+            "libc-bin": 1
+        }
+    },
+    "frontend": {
+        "severity": {
+            "LOW": 121,
+            "MEDIUM": 214,
+            "HIGH": 123,
+            "UNKNOWN": 29,
+            "CRITICAL": 7
+        },
+        "total": 494,
+        "unique": 289,
+        "high_critical_by_source": {
+            "debian": 89,
+            "python-pkg": 41
+        },
+        "fixable_high_critical": 41,
+        "without_fix_high_critical": 89,
+        "top_packages": {
+            "pillow": 41,
+            "libgssapi-krb5-2": 17,
+            "libk5crypto3": 17,
+            "libkrb5-3": 17,
+            "libkrb5support0": 17,
+            "libsqlite3-0": 8,
+            "dpkg": 1,
+            "gzip": 1,
+            "libacl1": 1,
+            "libc-bin": 1
+        }
+    },
+    "dvc": {
+        "severity": {
+            "LOW": 168,
+            "MEDIUM": 243,
+            "HIGH": 102,
+            "UNKNOWN": 29,
+            "CRITICAL": 2
+        },
+        "total": 544,
+        "unique": 290,
+        "high_critical_by_source": {
+            "debian": 104
+        },
+        "fixable_high_critical": 0,
+        "without_fix_high_critical": 104,
+        "top_packages": {
+            "libgssapi-krb5-2": 17,
+            "libk5crypto3": 17,
+            "libkrb5-3": 17,
+            "libkrb5support0": 17,
+            "libsqlite3-0": 8,
+            "libcurl3-gnutls": 5,
+            "git": 3,
+            "git-man": 3,
+            "dpkg": 1,
+            "gzip": 1
+        }
+    },
+    "total_unique_vulnerabilities": 362
+}

@@ -1,0 +1,89 @@
+name: Build, test and scan
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Verify and restore DVC artifacts from Git history
+        run: |
+          python -m pip install PyYAML==6.0.2 bandit==1.9.4
+          python scripts/ci_cd/restore_artifacts.py
+          mkdir -p ci-reports
+
+      - name: Build three images
+        run: |
+          docker build -t scoring-backend:ci -f backend/Dockerfile .
+          docker build -t scoring-frontend:ci -f frontend/Dockerfile .
+          docker build -t scoring-dvc:ci -f docker/dvc/Dockerfile docker/dvc
+
+      - name: Test dependencies and frontend
+        run: |
+          for name in backend frontend dvc; do
+            docker run --rm "scoring-$name:ci" python -m pip check
+          done
+          docker run --rm scoring-dvc:ci dvc --version
+          docker run --rm scoring-frontend:ci python -c '
+          from streamlit.testing.v1 import AppTest
+          app = AppTest.from_file("/app/frontend/app/main.py").run(timeout=30)
+          assert not app.exception, app.exception
+          assert len(app.number_input) == 20 and len(app.button) == 2'
+
+      - name: Test API, data and models in backend image
+        run: |
+          mkdir -p ci-reports/tests
+          sudo chown 10001 ci-reports/tests
+          docker run --rm \
+            -v "$PWD/tests:/app/tests:ro" \
+            -v "$PWD/data/raw:/app/data/raw:ro" \
+            -v "$PWD/data/processed/credit_data.npz:/app/data/processed/credit_data.npz:ro" \
+            -v "$PWD/models/quantized:/app/models/quantized:ro" \
+            -v "$PWD/ci-reports/tests:/results" \
+            -e COVERAGE_FILE=/tmp/.coverage \
+            scoring-backend:ci sh -ec '
+              python -m pip install --no-cache-dir --target /tmp/test-deps -r tests/requirements.txt
+              PYTHONPATH=/tmp/test-deps python -m pytest tests -q -p no:cacheprovider \
+                --cov=backend.app.main --cov-report=term-missing \
+                --cov-report=xml:/results/coverage.xml --junitxml=/results/pytest.xml'
+
+      - name: Bandit medium and high
+        run: python -m bandit -r backend/app frontend/app scripts -ll -f json -o ci-reports/bandit.json
+
+      - name: Scan all images with Trivy
+        run: |
+          failed=0
+          for name in backend frontend dvc; do
+            docker save -o "$RUNNER_TEMP/$name.tar" "scoring-$name:ci"
+            docker run --rm -v "$RUNNER_TEMP/$name.tar:/image.tar:ro" \
+              -v trivy-cache:/root/.cache aquasec/trivy:0.77.0 image \
+              --input /image.tar --scanners vuln --format json --timeout 15m \
+              > "ci-reports/$name.json" || failed=1
+          done
+          test "$failed" -eq 0
+          python scripts/ci_cd/check_trivy.py
+
+      - name: Save CI reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: ci-reports
+          path: ci-reports/
+          retention-days: 7

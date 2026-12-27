@@ -1,11 +1,13 @@
 import json
 import time
-import urllib.request
+import http.client
 from pathlib import Path
 from statistics import mean
 
 # Настройки тестирования
-API_URL = "http://127.0.0.1:8080/predict"
+API_HOST = "127.0.0.1"
+API_PORT = 8080
+API_PATH = "/predict"
 
 DURATION = 90
 INTERVAL = 0.5
@@ -52,18 +54,26 @@ while time.monotonic() - start_time < DURATION:
     request_start = time.monotonic()
 
     try:
-        request = urllib.request.Request(
-            API_URL,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST"
+        connection = http.client.HTTPConnection(
+            API_HOST,
+            API_PORT,
+            timeout=3
         )
 
-        with urllib.request.urlopen(request, timeout=3) as response:
-            result = json.loads(response.read())
+        try:
+            connection.request(
+                "POST",
+                API_PATH,
+                body=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"}
+            )
+
+            response = connection.getresponse()
 
             if response.status != 200:
                 raise ValueError(f"HTTP {response.status}")
+
+            result = json.loads(response.read())
 
             probability = result["default_probability"]
 
@@ -73,6 +83,9 @@ while time.monotonic() - start_time < DURATION:
                 or abs(probability - 0.0297572096) > 0.00001
             ):
                 raise ValueError("Unexpected prediction")
+
+        finally:
+            connection.close()
 
         latency = (time.monotonic() - request_start) * 1000
 
