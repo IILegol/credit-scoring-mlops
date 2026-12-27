@@ -1,0 +1,99 @@
+{
+    "timestamp": "2026-12-27T13:02:43.553177+00:00",
+    "experiment_type": "isolated_trigger_validation",
+    "random_state": 42,
+    "total_scenarios": 5,
+    "passed_scenarios": 5,
+    "scenarios": [
+        {
+            "scenario": "NO_NEW_DATA",
+            "sample_count": 0,
+            "days_since_training": 1,
+            "expected_trigger": null,
+            "actual_triggers": [],
+            "drift": {
+                "data_drift": false,
+                "concept_drift": false,
+                "performance_decay": false,
+                "drift_share": null,
+                "status": "INSUFFICIENT_DATA"
+            },
+            "retrain": false,
+            "passed": true
+        },
+        {
+            "scenario": "SCHEDULED_RETRAINING",
+            "sample_count": 0,
+            "days_since_training": 8,
+            "expected_trigger": "scheduled_retraining",
+            "actual_triggers": [
+                "scheduled_retraining"
+            ],
+            "drift": {
+                "data_drift": false,
+                "concept_drift": false,
+                "performance_decay": false,
+                "drift_share": null,
+                "status": "INSUFFICIENT_DATA"
+            },
+            "retrain": true,
+            "passed": true
+        },
+        {
+            "scenario": "NEW_DATA",
+            "sample_count": 1200,
+            "days_since_training": 1,
+            "expected_trigger": "new_data",
+            "actual_triggers": [
+                "new_data"
+            ],
+            "drift": {
+                "data_drift": false,
+                "concept_drift": false,
+                "performance_decay": false,
+                "drift_share": 0.0,
+                "status": "EVALUATED"
+            },
+            "retrain": true,
+            "passed": true
+        },
+        {
+            "scenario": "DATA_DRIFT",
+            "sample_count": 600,
+            "days_since_training": 1,
+            "expected_trigger": "data_drift",
+            "actual_triggers": [
+                "data_drift"
+            ],
+            "drift": {
+                "data_drift": true,
+                "concept_drift": false,
+                "performance_decay": false,
+                "drift_share": 0.4,
+                "status": "EVALUATED"
+            },
+            "retrain": true,
+            "passed": true
+        },
+        {
+            "scenario": "CONCEPT_DRIFT",
+            "sample_count": 900,
+            "days_since_training": 1,
+            "expected_trigger": "concept_drift",
+            "actual_triggers": [
+                "concept_drift",
+                "performance_decay"
+            ],
+            "drift": {
+                "data_drift": false,
+                "concept_drift": true,
+                "performance_decay": true,
+                "drift_share": 0.0,
+                "status": "EVALUATED"
+            },
+            "retrain": true,
+            "passed": true
+        }
+    ],
+    "status": "SUCCESS"
+}

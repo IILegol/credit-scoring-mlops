@@ -57,3 +57,11 @@ reports/bandit_report.json
 reports/drift/*.html
 
 .venv-ab/
+
+# Airflow and retraining
+.venv-airflow/
+.airflow/
+airflow_home/
+data/incoming/
+models/retrained/
+.retraining-state/
