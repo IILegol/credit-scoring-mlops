@@ -18,11 +18,11 @@ labels:
 images:
   - name: credit-scoring-backend
     newName: ghcr.io/iilegol/credit-scoring-backend
-    newTag: sha-525a77b0e264ec89cde3731721babd9f19e86492
+    newTag: sha-843257c47cf4e6ac9bb761a6382e45d68fcccf14
 
   - name: credit-scoring-frontend
     newName: ghcr.io/iilegol/credit-scoring-frontend
-    newTag: sha-525a77b0e264ec89cde3731721babd9f19e86492
+    newTag: sha-843257c47cf4e6ac9bb761a6382e45d68fcccf14
 
 # Количество реплик
 replicas:
