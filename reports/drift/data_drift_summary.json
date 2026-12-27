@@ -1,0 +1,42 @@
+{
+    "library": "Evidently AI",
+    "reference_data": "training dataset",
+    "current_data": "test dataset",
+    "random_state": 42,
+    "experiment_type": "synthetic_distribution_shift",
+    "feature_shift_std": 0.8,
+    "noise_std": 0.05,
+    "modified_features": [
+        "LIMIT_BAL",
+        "AGE",
+        "BILL_AMT1",
+        "BILL_AMT2",
+        "BILL_AMT3",
+        "BILL_AMT4",
+        "BILL_AMT5",
+        "BILL_AMT6"
+    ],
+    "baseline": {
+        "scenario": "data_drift_baseline",
+        "reference_size": 24000,
+        "current_size": 6000,
+        "total_features": 20,
+        "drifted_features_count": 0,
+        "drift_share": 0.0,
+        "drift_percent": 0.0,
+        "threshold": 0.3,
+        "dataset_drift_detected": false
+    },
+    "simulated": {
+        "scenario": "data_drift_simulated",
+        "reference_size": 24000,
+        "current_size": 6000,
+        "total_features": 20,
+        "drifted_features_count": 8,
+        "drift_share": 0.4,
+        "drift_percent": 40.0,
+        "threshold": 0.3,
+        "dataset_drift_detected": true
+    },
+    "drift_change_percentage_points": 40.0
+}

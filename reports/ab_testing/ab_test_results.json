@@ -1,0 +1,88 @@
+{
+    "timestamp": "2026-12-27T12:38:55.541948+00:00",
+    "experiment": "Randomized offline A/B testing",
+    "execution": "FastAPI TestClient",
+    "dataset": "UCI Credit Card test dataset",
+    "random_state": 42,
+    "total_requests": 6000,
+    "successful_requests": 6000,
+    "failed_requests": 0,
+    "availability_percent": 100.0,
+    "duration_seconds": 6.297388409002451,
+    "allocation": {
+        "A": 0.5,
+        "B": 0.5
+    },
+    "group_A": {
+        "model": "ONNX_FP32",
+        "model_size_kb": 14.6279296875,
+        "samples": 3000,
+        "default_rate": 0.21433333333333332,
+        "accuracy": 0.8193333333333334,
+        "precision": 0.6414565826330533,
+        "recall": 0.3561430793157076,
+        "f1_score": 0.458,
+        "roc_auc": 0.7640445620107803,
+        "brier_score": 0.13508465676068332,
+        "confusion_matrix": [
+            [
+                2229,
+                128
+            ],
+            [
+                414,
+                229
+            ]
+        ],
+        "correct_predictions": 2458,
+        "mean_inference_ms": 0.034510000666666665,
+        "median_inference_ms": 0.033685,
+        "p95_inference_ms": 0.04042464999999999,
+        "p99_inference_ms": 0.0549323699999999,
+        "mean_testclient_ms": 1.0236378310122138
+    },
+    "group_B": {
+        "model": "ONNX_INT8",
+        "model_size_kb": 8.48046875,
+        "samples": 3000,
+        "default_rate": 0.228,
+        "accuracy": 0.8133333333333334,
+        "precision": 0.6581632653061225,
+        "recall": 0.37719298245614036,
+        "f1_score": 0.4795539033457249,
+        "roc_auc": 0.7767456746356393,
+        "brier_score": 0.13840640539209792,
+        "confusion_matrix": [
+            [
+                2182,
+                134
+            ],
+            [
+                426,
+                258
+            ]
+        ],
+        "correct_predictions": 2440,
+        "mean_inference_ms": 0.04299569066666667,
+        "median_inference_ms": 0.0420955,
+        "p95_inference_ms": 0.049815149999999996,
+        "p99_inference_ms": 0.06463925999999998,
+        "mean_testclient_ms": 1.029489547717579
+    },
+    "statistical_test": {
+        "test": "Two-sided two-proportion Z-test",
+        "primary_metric": "accuracy",
+        "significance_level": 0.05,
+        "accuracy_difference_B_minus_A": -0.006000000000000005,
+        "z_score": -0.600133600164822,
+        "p_value": 0.5484172013452149,
+        "statistically_significant": false,
+        "confidence_interval_95": [
+            -0.025594688496142045,
+            0.013594688496142034
+        ]
+    },
+    "model_size_reduction_percent": 42.02550236998464,
+    "median_inference_speedup": 0.8002042973714529,
+    "status": "SUCCESS"
+}

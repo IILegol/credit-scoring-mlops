@@ -51,3 +51,9 @@ reports/bandit_report.json
 
 # Generated monitoring manifests
 /kubernetes/monitoring/
+
+# Drift monitoring
+.venv-drift/
+reports/drift/*.html
+
+.venv-ab/
